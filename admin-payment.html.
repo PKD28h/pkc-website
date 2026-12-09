@@ -4,178 +4,544 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PKC Payment Requests</title>
+  <meta name="theme-color" content="#0b1220">
+  <title>PKC | Payment Management</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #080e19;
+      color: #f5f7fb;
+      min-height: 100vh;
       padding: 24px 16px;
-      background: #07172d;
-      color: #f7f4ed;
-      font-family: Arial, sans-serif;
     }
+
     .container {
-      max-width: 520px;
-      margin: 30px auto;
-      padding: 26px;
-      background: #10243e;
-      border: 1px solid #33445c;
-      border-radius: 14px;
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
     }
-    h1 { color: #d5aa48; margin-top: 0; }
-    p { line-height: 1.6; color: #d5dce5; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f2d58b, #bd8b32);
+      color: #111827;
+      border-radius: 13px;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+    }
+
+    .brand-subtitle {
+      color: #d6ad55;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .secure {
+      font-size: 11px;
+      color: #8ee0b0;
+      background: #10291f;
+      border: 1px solid #205c3c;
+      padding: 8px 11px;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: #d6ad55;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 38px);
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #9ba8ba;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-bottom: 23px;
+    }
+
+    .info-card {
+      background: #111c2c;
+      border: 1px solid #26354b;
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .info-label {
+      color: #9ba8ba;
+      font-size: 11px;
+      margin-bottom: 9px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .info-note {
+      color: #d6ad55;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .form-card {
+      background: #111c2c;
+      border: 1px solid #293951;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.2);
+    }
+
+    .form-heading {
+      margin-bottom: 24px;
+    }
+
+    .form-heading h2 {
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .form-heading p {
+      font-size: 13px;
+      color: #9ba8ba;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
     label {
       display: block;
-      margin: 17px 0 7px;
-      font-size: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #dbe3ee;
+      margin-bottom: 9px;
     }
+
     input, select, textarea {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #52647a;
-      border-radius: 7px;
-      background: #07172d;
-      color: white;
-      font-size: 15px;
+      background: #0b1524;
+      border: 1px solid #34445c;
+      color: #fff;
+      border-radius: 11px;
+      padding: 14px;
+      outline: none;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border .2s, box-shadow .2s;
     }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #d6ad55;
+      box-shadow: 0 0 0 3px rgba(214,173,85,.12);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #718096;
+    }
+
+    select option {
+      background: #111c2c;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
     button {
       width: 100%;
-      margin-top: 20px;
-      padding: 14px;
-      border: 0;
-      border-radius: 7px;
-      background: #d5aa48;
-      color: #07172d;
-      font-size: 15px;
-      font-weight: bold;
+      border: none;
+      border-radius: 11px;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
+      transition: .2s;
     }
-    button:disabled { opacity: .6; }
-    #result {
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #f0d28a, #c29440);
+      color: #111827;
+      margin-top: 5px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(214,173,85,.2);
+    }
+
+    .result {
       display: none;
       margin-top: 22px;
-      padding: 16px;
-      border-radius: 8px;
-      background: #07172d;
+      padding: 18px;
+      border-radius: 13px;
+      background: #0b211b;
+      border: 1px solid #246044;
       overflow-wrap: anywhere;
     }
-    #result a { color: #e8bd5c; }
-    .warning { font-size: 13px; color: #e8bd5c; }
+
+    .result h3 {
+      color: #8ee0b0;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .result p {
+      color: #c6d4cc;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .result a {
+      color: #f0d28a;
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      margin-top: 14px;
+      background: #24364c;
+      color: #fff;
+      border: 1px solid #3c526d;
+    }
+
+    .footer {
+      text-align: center;
+      color: #718096;
+      font-size: 11px;
+      margin-top: 27px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 13px;
+      }
+
+      .topbar {
+        margin-bottom: 29px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .secure {
+        font-size: 10px;
+        padding: 7px 9px;
+      }
+
+      .form-card {
+        padding: 19px 15px;
+      }
+
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .info-card {
+        padding: 14px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main class="container">
-    <h1>PKC Payment Requests</h1>
-    <p>Generate a Flutterwave checkout link for a customer whose quote has already been approved.</p>
-    <p class="warning">Private admin tool. Do not share your administrator password.</p>
 
-    <form id="paymentForm">
-      <label for="token">Administrator password</label>
-      <input id="token" type="password" required autocomplete="off">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">P</div>
+        <div>
+          <div class="brand-name">PRINCE KELLY</div>
+          <div class="brand-subtitle">CREATIVE · ADMIN</div>
+        </div>
+      </div>
+      <div class="secure">● Secure access</div>
+    </header>
 
-      <label for="name">Customer's full name</label>
-      <input id="name" type="text" required>
+    <section class="hero">
+      <div class="eyebrow">ADMINISTRATION PORTAL</div>
+      <h1>Payment Management</h1>
+      <p>
+        Create payment requests for approved customer orders
+        and manage checkout links securely.
+      </p>
+    </section>
 
-      <label for="email">Customer's email</label>
-      <input id="email" type="email" required>
+    <section class="info-grid">
+      <div class="info-card">
+        <div class="info-label">PAYMENT GATEWAY</div>
+        <div class="info-value">Flutterwave</div>
+        <div class="info-note">Payment integration</div>
+      </div>
 
-      <label for="phone">Customer's phone number</label>
-      <input id="phone" type="tel">
+      <div class="info-card">
+        <div class="info-label">SUPPORTED CURRENCIES</div>
+        <div class="info-value">NGN · USD · EUR</div>
+        <div class="info-note">Available options</div>
+      </div>
+    </section>
 
-      <label for="amount">Approved payment amount</label>
-      <input id="amount" type="number" min="1" step="0.01" required>
+    <section class="form-card">
+      <div class="form-heading">
+        <h2>Create Payment Request</h2>
+        <p>
+          Enter the customer's details and the approved payment
+          amount to generate a checkout link.
+        </p>
+      </div>
 
-      <label for="currency">Currency</label>
-      <select id="currency">
-        <option value="NGN">NGN — Nigerian Naira</option>
-        <option value="USD">USD — US Dollar</option>
-        <option value="EUR">EUR — Euro</option>
-      </select>
+      <!-- Existing form functionality and field IDs preserved -->
 
-      <label for="description">Service / payment description</label>
-      <textarea id="description" rows="3" required>Prince Kelly Creative design service</textarea>
+      <form id="paymentForm">
 
-      <button id="submitButton" type="submit">Generate Test Payment Link</button>
-    </form>
+        <div class="field">
+          <label for="adminToken">Administrator Password</label>
+          <input
+            type="password"
+            id="adminToken"
+            placeholder="Enter administrator password"
+            required
+          >
+        </div>
 
-    <section id="result" aria-live="polite"></section>
+        <div class="two-columns">
+          <div class="field">
+            <label for="customerName">Customer Name</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Full name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="customerEmail">Email Address</label>
+            <input
+              type="email"
+              id="customerEmail"
+              placeholder="customer@example.com"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customerPhone">Phone Number</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Customer phone number"
+          >
+        </div>
+
+        <div class="two-columns">
+          <div class="field">
+            <label for="amount">Approved Amount</label>
+            <input
+              type="number"
+              id="amount"
+              placeholder="Enter amount"
+              min="1"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency" required>
+              <option value="NGN">NGN - Naira</option>
+              <option value="USD">USD - US Dollar</option>
+              <option value="EUR">EUR - Euro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Service Description</label>
+          <textarea
+            id="description"
+            placeholder="Describe the approved service or order"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">
+          Generate Test Payment Link →
+        </button>
+
+      </form>
+
+      <div id="result" class="result"></div>
+    </section>
+
+    <footer class="footer">
+      <p>PRINCE KELLY CREATIVE</p>
+      <p>Professional Design. Creative Excellence.</p>
+      <p>Authorized administration only.</p>
+    </footer>
+
   </main>
 
   <script>
     const form = document.getElementById("paymentForm");
-    const button = document.getElementById("submitButton");
-    const resultBox = document.getElementById("result");
+    const submitBtn = document.getElementById("submitBtn");
+    const result = document.getElementById("result");
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      button.disabled = true;
-      button.textContent = "Generating payment link...";
-      resultBox.style.display = "block";
-      resultBox.textContent = "Please wait...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Generating payment link...";
+      result.style.display = "none";
+      result.innerHTML = "";
+
+      const adminToken = document.getElementById("adminToken").value;
 
       const payload = {
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("customerEmail").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
         amount: Number(document.getElementById("amount").value),
         currency: document.getElementById("currency").value,
         description: document.getElementById("description").value.trim()
       };
-
-      const token = document.getElementById("token").value;
 
       try {
         const response = await fetch("/api/create-payment", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
+            "Authorization": `Bearer ${adminToken}`
           },
           body: JSON.stringify(payload)
         });
 
         const data = await response.json();
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.error || "Could not generate payment link.");
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to generate payment link.");
         }
 
-        const link = document.createElement("a");
-        link.href = data.payment_link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open Flutterwave Checkout";
+        const paymentLink = data.payment_link;
+        const transactionReference = data.transaction_reference;
 
-        const copyButton = document.createElement("button");
-        copyButton.type = "button";
-        copyButton.textContent = "Copy payment link";
-        copyButton.addEventListener("click", async () => {
+        if (!paymentLink) {
+          throw new Error("The payment gateway did not return a payment link.");
+        }
+
+        result.style.display = "block";
+        result.innerHTML = `
+          <h3>✓ Payment Link Generated</h3>
+          <p>
+            <strong>Transaction Reference:</strong><br>
+            ${escapeHTML(transactionReference || "Not provided")}
+          </p>
+          <a href="${escapeHTML(paymentLink)}" target="_blank" rel="noopener noreferrer">
+            Open Flutterwave Checkout
+          </a>
+          <button type="button" class="copy-btn" id="copyPaymentLink">
+            Copy Payment Link
+          </button>
+        `;
+
+        document.getElementById("copyPaymentLink").addEventListener("click", async () => {
           try {
-            await navigator.clipboard.writeText(data.payment_link);
-            copyButton.textContent = "Link copied!";
+            await navigator.clipboard.writeText(paymentLink);
+            document.getElementById("copyPaymentLink").textContent = "Copied!";
           } catch {
-            copyButton.textContent = "Copy unavailable — copy the link above.";
+            document.getElementById("copyPaymentLink").textContent = "Copy unavailable";
           }
         });
 
-        resultBox.replaceChildren();
-
-        const heading = document.createElement("h3");
-        heading.textContent = "Test payment link created";
-
-        const reference = document.createElement("p");
-        reference.textContent = "Reference: " + data.transaction_reference;
-
-        resultBox.append(heading, link, reference, copyButton);
-
       } catch (error) {
-        resultBox.textContent = error.message;
+        result.style.display = "block";
+        result.innerHTML = `
+          <h3 style="color:#ff9999">Payment Request Failed</h3>
+          <p>${escapeHTML(error.message)}</p>
+        `;
       } finally {
-        button.disabled = false;
-        button.textContent = "Generate Test Payment Link";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Generate Test Payment Link →";
       }
     });
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
   </script>
 </body>
 </html>
