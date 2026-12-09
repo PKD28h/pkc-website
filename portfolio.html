@@ -1,0 +1,1793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore the creative portfolio of Prince Kelly Creative. Discover professional logo designs, branding, flyers, social media graphics and promotional designs.">
+
+  <meta name="theme-color" content="#07172d">
+
+  <title>Our Portfolio | Prince Kelly Creative</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- MAIN WEBSITE CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SHARED WEBSITE JAVASCRIPT -->
+  <script src="script.js" defer></script>
+
+  <!-- PORTFOLIO PAGE STYLES -->
+  <style>
+    :root {
+      --pkc-navy: #07172d;
+      --pkc-blue: #102b4c;
+      --pkc-gold: #d5aa48;
+      --pkc-light-gold: #f0d99d;
+      --pkc-cream: #f5f2eb;
+      --pkc-text: #182941;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #f7f4ed;
+      color: var(--pkc-text);
+    }
+
+    .portfolio-hero,
+    .portfolio-hero *,
+    .portfolio-main,
+    .portfolio-main *,
+    .portfolio-lightbox,
+    .portfolio-lightbox *,
+    .site-footer,
+    .site-footer * {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    /* ==================================
+       PREMIUM TEXTURED HERO
+    ================================== */
+
+    .portfolio-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+      padding: 100px 25px;
+      color: #ffffff;
+
+      background:
+        radial-gradient(
+          ellipse at 85% 20%,
+          rgba(213, 170, 72, 0.18),
+          transparent 32%
+        ),
+        radial-gradient(
+          ellipse at 10% 90%,
+          rgba(35, 76, 119, 0.35),
+          transparent 40%
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.025) 0px,
+          rgba(255,255,255,0.025) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        linear-gradient(
+          125deg,
+          #061326,
+          #102c4d 55%,
+          #07172d
+        );
+    }
+
+    .portfolio-hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 480px;
+      height: 480px;
+      right: -150px;
+      top: -190px;
+      border: 1px solid rgba(213, 170, 72, 0.22);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 35px rgba(213, 170, 72, 0.025),
+        0 0 0 75px rgba(213, 170, 72, 0.02),
+        0 0 90px rgba(213, 170, 72, 0.08);
+    }
+
+    .portfolio-hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 300px;
+      height: 1px;
+      right: 8%;
+      bottom: 20%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(240, 217, 157, 0.7),
+        transparent
+      );
+      transform: rotate(-35deg);
+    }
+
+    .portfolio-hero-content {
+      width: 100%;
+      max-width: 1150px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--pkc-light-gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--pkc-gold);
+    }
+
+    .portfolio-hero h1 {
+      max-width: 850px;
+      color: #fffaf0;
+      font-size: clamp(55px, 8vw, 92px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin: 0 0 25px;
+    }
+
+    .portfolio-hero h1 span {
+      display: block;
+      color: var(--pkc-light-gold);
+      font-style: normal;
+    }
+
+    .portfolio-hero p {
+      max-width: 610px;
+      color: rgba(255,255,255,0.76);
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 0 0 35px;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 27px;
+      color: var(--pkc-navy);
+      background: linear-gradient(135deg, #f0d99d, #c69a42);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .hero-button:hover {
+      background: #ffffff;
+      transform: translateY(-4px);
+    }
+
+    .hero-button span {
+      font-size: 18px;
+    }
+
+    /* ==================================
+       PORTFOLIO INTRODUCTION
+    ================================== */
+
+    .portfolio-main {
+      padding: 85px 0;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(
+          ellipse at 15% 20%,
+          rgba(213, 170, 72, 0.09),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 85% 65%,
+          rgba(120, 145, 170, 0.07),
+          transparent 40%
+        ),
+        #f7f4ed;
+      background-size: 180% 180%;
+      animation: portfolioAmbient 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes portfolioAmbient {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 100%; }
+    }
+
+    .portfolio-section-intro {
+      max-width: 720px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .portfolio-section-intro .section-label {
+      color: #a47b2c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-section-intro h2 {
+      color: var(--pkc-navy);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      margin: 14px 0;
+    }
+
+    .portfolio-section-intro p {
+      color: #697586;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* ==================================
+       GALLERY CATEGORY HEADINGS
+    ================================== */
+
+    .gallery-section {
+      margin-bottom: 75px;
+      scroll-margin-top: 40px;
+    }
+
+    .gallery-heading {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 9px;
+      padding: 25px 28px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(213, 170, 72, 0.28);
+      border-left: 4px solid var(--pkc-gold);
+      border-radius: 9px;
+      background:
+        radial-gradient(
+          circle at 90% 15%,
+          rgba(213, 170, 72, 0.13),
+          transparent 35%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 8px
+        ),
+        linear-gradient(
+          120deg,
+          #07172d 0%,
+          #102b4c 70%,
+          #172d43 100%
+        );
+      box-shadow: 0 10px 26px rgba(7, 23, 45, 0.09);
+    }
+
+    .gallery-heading h3 {
+      order: 1;
+      color: #fff8e9;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .gallery-heading span {
+      order: 0;
+      color: #e4c27e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .gallery-heading::after {
+      content: "";
+      order: 2;
+      display: block;
+      width: 48px;
+      height: 2px;
+      margin-top: 3px;
+      background: linear-gradient(90deg, #f0d99d, #b47b35);
+    }
+
+    .gallery-subtitle {
+      order: 3;
+      color: rgba(255, 248, 233, 0.75);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ==================================
+       LARGE PORTFOLIO IMAGE GRID
+    ================================== */
+
+    .portfolio-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e7e2d8;
+      border-radius: 9px;
+      box-shadow: 0 6px 20px rgba(7, 26, 54, 0.055);
+      cursor: pointer;
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-7px);
+      box-shadow:
+        0 18px 35px rgba(7, 26, 54, 0.13),
+        0 0 0 1px rgba(213, 170, 72, 0.4);
+    }
+
+    .portfolio-image-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 340px;
+      background: linear-gradient(135deg, #efede7, #e3e0d8);
+    }
+
+    .portfolio-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .portfolio-image-wrap::after {
+      content: "VIEW DESIGN  +";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: rgba(7, 23, 45, 0.72);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .portfolio-card:hover .portfolio-image-wrap::after,
+    .portfolio-card:focus-visible .portfolio-image-wrap::after {
+      opacity: 1;
+    }
+
+    .portfolio-card:focus-visible {
+      outline: 3px solid var(--pkc-gold);
+      outline-offset: 4px;
+    }
+
+    .portfolio-card-info {
+      padding: 19px 20px;
+    }
+
+    .portfolio-card-info h4 {
+      color: var(--pkc-navy);
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 7px;
+    }
+
+    .portfolio-card-info p {
+      color: #89919c;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* ==================================
+       LIGHTBOX
+    ================================== */
+
+    .portfolio-lightbox {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background:
+        radial-gradient(
+          ellipse at 15% 15%,
+          rgba(170, 105, 62, 0.20),
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 85% 85%,
+          rgba(179, 139, 66, 0.16),
+          transparent 38%
+        ),
+        rgba(15, 13, 15, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .portfolio-lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+      width: 100%;
+      max-width: 1100px;
+      max-height: 85vh;
+      overflow: hidden;
+      background: #211b1a;
+      border: 1px solid rgba(213, 170, 72, 0.55);
+      border-radius: 14px;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(193, 137, 72, 0.12);
+    }
+
+    .lightbox-image-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 420px;
+      padding: 30px;
+      background:
+        radial-gradient(
+          circle at center,
+          #ffffff 0%,
+          #f6f0e5 65%,
+          #e7dcc8 100%
+        );
+      border-right: 1px solid rgba(213, 170, 72, 0.35);
+    }
+
+    .lightbox-image-area img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.13));
+    }
+
+    .lightbox-details {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 45px 32px;
+      color: #ffffff;
+      background:
+        radial-gradient(
+          circle at 90% 10%,
+          rgba(193, 137, 72, 0.18),
+          transparent 38%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(145deg, #392525, #241c20 55%, #171719);
+    }
+
+    .lightbox-category {
+      color: #e4c27e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .lightbox-details h3 {
+      color: #f4dfb4;
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 800;
+      margin: 0 0 22px;
+    }
+
+    .lightbox-details p {
+      color: rgba(255, 245, 230, 0.76);
+      font-size: 13px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    .lightbox-gold-line {
+      width: 55px;
+      height: 2px;
+      margin-top: 30px;
+      background: linear-gradient(90deg, #f1d99e, #b47b35);
+      box-shadow: 0 0 12px rgba(213, 170, 72, 0.35);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      z-index: 10;
+      top: 15px;
+      right: 15px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #241b17;
+      background: linear-gradient(135deg, #f3dda6, #bd8d40);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      font-size: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      background: #ffffff;
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    /* ==================================
+       CONTACT CTA
+    ================================== */
+
+    .portfolio-cta {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 85px 25px;
+      margin-top: 90px;
+      text-align: center;
+      color: #ffffff;
+      border: 1px solid rgba(213, 170, 72, 0.35);
+      border-radius: 14px;
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(213, 170, 72, 0.16),
+          transparent 35%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(130deg, #061326, #102c4d, #07172d);
+    }
+
+    .portfolio-cta h2 {
+      color: var(--pkc-light-gold);
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 800;
+      margin: 0 0 18px;
+    }
+
+    .portfolio-cta p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .portfolio-cta a {
+      display: inline-block;
+      padding: 15px 32px;
+      color: var(--pkc-navy);
+      background: linear-gradient(135deg, #f0d99d, #c69a42);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .portfolio-cta a:hover {
+      background: #ffffff;
+      transform: translateY(-4px);
+    }
+
+    /* ==================================
+       PREMIUM FOOTER
+    ================================== */
+
+    .site-footer {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 25px 25px;
+      color: #ffffff;
+      background:
+        radial-gradient(
+          circle at 85% 15%,
+          rgba(213, 170, 72, 0.13),
+          transparent 35%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255,255,255,0.015) 0px,
+          rgba(255,255,255,0.015) 1px,
+          transparent 1px,
+          transparent 8px
+        ),
+        linear-gradient(125deg, #061326, #102b4c 65%, #07172d);
+      border-top: 2px solid #d5aa48;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 0 0 13px;
+    }
+
+    .footer-brand h3 span {
+      color: #e4c27e;
+    }
+
+    .footer-brand p {
+      max-width: 340px;
+      color: rgba(255,255,255,0.68);
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-links h4 {
+      color: #e4c27e;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin: 0 0 7px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.72);
+      font-size: 12px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #f0d99d;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(213,170,72,0.65),
+        transparent
+      );
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+    }
+
+    .footer-bottom p {
+      color: rgba(255,255,255,0.55);
+      font-size: 10px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .footer-bottom span {
+      color: #e4c27e;
+      font-weight: 700;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      background: #f7f4ed;
+      padding: 7px 12px;
+      border: 1px solid #d5aa48;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo img {
+      display: block;
+      width: 175px;
+      height: auto;
+    }
+
+    .footer-back-top {
+      color: #f0d99d;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-back-top:hover {
+      color: #ffffff;
+    }
+
+    #top {
+      scroll-margin-top: 20px;
+    }
+
+    /* ==================================
+       TABLET RESPONSIVE DESIGN
+    ================================== */
+
+    @media (max-width: 850px) {
+      .portfolio-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .portfolio-image-wrap {
+        height: 320px;
+      }
+
+      .lightbox-content {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .lightbox-image-area {
+        min-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid rgba(213, 170, 72, 0.35);
+      }
+
+      .lightbox-image-area img {
+        max-height: 48vh;
+      }
+
+      .lightbox-details {
+        padding: 30px;
+      }
+
+      .lightbox-details h3 {
+        font-size: 26px;
+      }
+    }
+
+    /* ==================================
+       MOBILE RESPONSIVE DESIGN
+    ================================== */
+
+    @media (max-width: 650px) {
+      .portfolio-hero {
+        min-height: 340px;
+        padding: 50px 22px;
+      }
+
+      .portfolio-hero h1 {
+        font-size: clamp(48px, 13vw, 68px);
+        letter-spacing: -2px;
+      }
+
+      .portfolio-hero p {
+        font-size: 13px;
+      }
+
+      .portfolio-main {
+        padding: 60px 0;
+      }
+
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .portfolio-image-wrap {
+        height: 340px;
+      }
+
+      .portfolio-card-info {
+        padding: 17px 18px;
+      }
+
+      .portfolio-card-info h4 {
+        font-size: 13px;
+      }
+
+      .portfolio-card-info p {
+        font-size: 11px;
+      }
+
+      .gallery-heading {
+        padding: 21px 20px;
+        gap: 8px;
+      }
+
+      .gallery-heading h3 {
+        font-size: 21px;
+      }
+
+      .gallery-heading span {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .gallery-subtitle {
+        font-size: 11px;
+      }
+
+      .portfolio-cta {
+        padding: 60px 20px;
+      }
+
+      .site-footer {
+        padding: 50px 22px 22px;
+      }
+
+      .footer-main {
+        flex-direction: column;
+        gap: 35px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .portfolio-image-wrap {
+        height: 320px;
+      }
+
+      .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .portfolio-hero h1 {
+        font-size: 48px;
+      }
+
+      .lightbox-image-area {
+        min-height: 230px;
+        padding: 15px;
+      }
+
+      .lightbox-details {
+        padding: 25px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-main {
+        animation: none;
+      }
+
+      .portfolio-card,
+      .portfolio-card img,
+      .hero-button,
+      .portfolio-cta a {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================================
+       WEBSITE HEADER
+  ================================== -->
+
+  <header class="header" id="top">
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <img
+          src="images/prince-kelly-creative-logo-new.png"
+          alt="Prince Kelly Creative Logo">
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-button">Let's Talk</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================================
+       PORTFOLIO HERO
+  ================================== -->
+
+  <section class="portfolio-hero">
+    <div class="portfolio-hero-content">
+
+      <div class="hero-eyebrow">
+        THE CREATIVE COLLECTION
+      </div>
+
+      <h1>
+        Ideas Into
+        <span>Visual Impact.</span>
+      </h1>
+
+      <p>
+        Explore a collection of creative work built around strong ideas,
+        thoughtful design and visual storytelling. Every project is an
+        opportunity to make a brand stand out.
+      </p>
+
+      <a href="#portfolio-work" class="hero-button">
+        Explore Our Work
+        <span>↓</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ==================================
+       MAIN PORTFOLIO
+  ================================== -->
+
+  <main class="portfolio-main" id="portfolio-work">
+    <div class="container">
+
+      <div class="portfolio-section-intro">
+
+        <span class="section-label">
+          SELECTED CREATIVE WORK
+        </span>
+
+        <h2>Designed to Make an Impression</h2>
+
+        <p>
+          From memorable brand identities to attention-grabbing
+          promotional graphics, explore our work by category.
+          Select any design to view it in greater detail.
+        </p>
+
+      </div>
+
+      <!-- 1. LOGO DESIGN -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Logo Design &amp; Branding</h3>
+          <span>Brand Identity</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Creative Logo Design"
+               data-category="Logo Design & Branding"
+               data-description="A logo design exploring visual identity, simplicity and memorable brand presentation.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/1603.jpg" alt="Creative logo design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Creative Logo Design</h4>
+              <p>Logo &amp; Brand Identity</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Brand Identity Concept"
+               data-category="Logo Design & Branding"
+               data-description="A visual identity concept created to give a business a distinctive and recognisable appearance.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/6491847.jpg" alt="Brand identity logo design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Brand Identity Concept</h4>
+              <p>Logo &amp; Brand Identity</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Modern Logo Concept"
+               data-category="Logo Design & Branding"
+               data-description="A creative logo presentation focused on strong visual recognition and brand personality.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/O4WMO20.jpg" alt="Modern logo concept">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Modern Logo Concept</h4>
+              <p>Logo &amp; Brand Identity</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Prince Kelly Creative"
+               data-category="Studio Brand Identity"
+               data-description="The visual identity of Prince Kelly Creative, a design studio focused on impactful and professional visual communication.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/prince-kelly-creative-graphic-design-logo-2026-12-04-at-22.34.39.jpg" alt="Prince Kelly Creative logo">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Prince Kelly Creative</h4>
+              <p>Studio Brand Identity</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. BUSINESS FLYERS -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Flyers &amp; Promotional Designs</h3>
+          <span>Business Promotion</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Food Business Flyer"
+               data-category="Flyers & Promotional Designs"
+               data-description="A promotional design for a food business, created to present products and attract customer attention.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/t g.jpeg" alt="Food business flyer">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Food Business Flyer</h4>
+              <p>Business Promotion</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Food Promotional Flyer"
+               data-category="Flyers & Promotional Designs"
+               data-description="A food-themed flyer designed to communicate a promotional message with visual appeal.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/t girl.jpeg" alt="Food promotional flyer">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Food Promotional Flyer</h4>
+              <p>Business Promotion</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Promotional Flyer"
+               data-category="Flyers & Promotional Designs"
+               data-description="A promotional flyer design created to communicate information and present a message clearly.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/dan.jpeg" alt="Promotional flyer design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Promotional Flyer</h4>
+              <p>Flyer Design</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Premium Business Flyer"
+               data-category="Flyers & Promotional Designs"
+               data-description="A black and gold business flyer concept with a premium visual direction.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Premium Black and Gold Modern Business Flyer Template.jfif" alt="Premium black and gold business flyer">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Premium Business Flyer</h4>
+              <p>Business Promotion</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Contact Promotion Design"
+               data-category="Flyers & Promotional Designs"
+               data-description="A promotional graphic encouraging viewers to connect and get in touch.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/click the link to get in touch.jfif" alt="Contact promotional design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Contact Promotion</h4>
+              <p>Promotional Graphic</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. SOCIAL MEDIA -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Social Media Graphics</h3>
+          <span>Digital Content</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Birthday Social Media Design"
+               data-category="Social Media Graphics"
+               data-description="A birthday-themed social media design created for an engaging and celebratory online presentation.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/bigh.jpeg" alt="Birthday social media design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Birthday Social Media Design</h4>
+              <p>Social Media Graphics</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Birthday Post Design"
+               data-category="Social Media Graphics"
+               data-description="A celebratory birthday graphic designed for social media sharing.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/birthday e.jpeg" alt="Birthday social media post">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Birthday Post Design</h4>
+              <p>Social Media Graphics</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Coffee Shop Opening Story"
+               data-category="Social Media Graphics"
+               data-description="An Instagram story concept announcing a coffee shop opening with a distinctive green and black design direction.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Modern Green & Black We're Open Instagram Story for Coffee Shops.jfif" alt="Coffee shop opening Instagram story">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Coffee Shop Opening Story</h4>
+              <p>Instagram Story</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Social Media Graphic"
+               data-category="Social Media Graphics"
+               data-description="A digital graphic created for online communication and visual engagement.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/908601293592996849.jfif" alt="Social media graphic">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Social Media Graphic</h4>
+              <p>Digital Content</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Creative Social Media Design"
+               data-category="Social Media Graphics"
+               data-description="A creative digital design intended for online presentation and brand communication.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/download.jfif" alt="Creative social media design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Creative Social Media Design</h4>
+              <p>Digital Content</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Digital Presence Promotion"
+               data-category="Social Media Graphics"
+               data-description="A promotional concept highlighting the importance of a strong digital presence for businesses.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Your business deserves a digital presence you can….jfif" alt="Business digital presence promotional graphic">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Digital Presence Promotion</h4>
+              <p>Business Social Media</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. FOOD GRAPHICS -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Restaurant &amp; Food Graphics</h3>
+          <span>Food &amp; Hospitality</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Burger Social Media Graphic"
+               data-category="Restaurant & Food Graphics"
+               data-description="A food-focused social media graphic designed to showcase a burger through attractive visual presentation.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/How to Make a Stunning Burger Graphic for Your Social Media Feed.jfif" alt="Burger social media graphic">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Burger Social Media Graphic</h4>
+              <p>Food Promotion</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Food Flyer Design"
+               data-category="Restaurant & Food Graphics"
+               data-description="A creative food flyer designed to promote food products and attract customers through appealing visual communication.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Food flyer.jfif" alt="Food flyer design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Food Flyer Design</h4>
+              <p>Food Promotion</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Food Menu Design"
+               data-category="Restaurant & Food Graphics"
+               data-description="A professionally presented food menu concept designed to display food offerings in an attractive and organised way.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Food Menu Design.jfif" alt="Food menu design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Food Menu Design</h4>
+              <p>Restaurant Menu</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Food Promotional Design"
+               data-category="Restaurant & Food Graphics"
+               data-description="A promotional food graphic created to showcase food products and strengthen a restaurant's visual presentation.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Food Flyer Design.jfif" alt="Food promotional flyer design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Food Promotional Design</h4>
+              <p>Food Advertising</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. CHURCH DESIGNS -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Church &amp; Religious Designs</h3>
+          <span>Church Communications</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Church Social Media Flyer"
+               data-category="Church & Religious Designs"
+               data-description="A church-focused social media flyer designed for event communication and announcements.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Church Social Media flyers design - Aziable Josue.jfif" alt="Church social media flyer">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Church Social Media Flyer</h4>
+              <p>Church Design</p>
+            </div>
+
+          </div>
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Church Flyer Design"
+               data-category="Church & Religious Designs"
+               data-description="A church flyer concept created to communicate religious events and announcements.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Church flyer design.jfif" alt="Church flyer design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Church Flyer Design</h4>
+              <p>Church Design</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. EVENTS AND ELECTIONS -->
+
+      <section class="gallery-section">
+
+        <div class="gallery-heading">
+          <h3>Events &amp; Political Designs</h3>
+          <span>Campaign &amp; Events</span>
+        </div>
+
+        <div class="portfolio-gallery">
+
+          <div class="portfolio-card"
+               tabindex="0" role="button"
+               data-title="Election Flyer Design"
+               data-category="Events & Political Designs"
+               data-description="An election-themed flyer concept designed to communicate campaign information and encourage engagement.">
+
+            <div class="portfolio-image-wrap">
+              <img src="images/Election flyer design.jfif" alt="Election flyer design">
+            </div>
+
+            <div class="portfolio-card-info">
+              <h4>Election Flyer Design</h4>
+              <p>Campaign Design</p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT CALL TO ACTION -->
+
+      <section class="portfolio-cta">
+
+        <h2>Let's Create Something Great</h2>
+
+        <p>
+          Your brand deserves more than ordinary visuals.
+          Let's create something thoughtful, distinctive and
+          impossible to ignore.
+        </p>
+
+        <a href="contact.html">Start a Project</a>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================================
+       LIGHTBOX WINDOW
+  ================================== -->
+
+  <div class="portfolio-lightbox"
+       id="portfolioLightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="lightboxTitle"
+       aria-hidden="true">
+
+    <div class="lightbox-content">
+
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close image preview">
+        &times;
+      </button>
+
+      <div class="lightbox-image-area">
+        <img
+          src=""
+          alt=""
+          id="lightboxImage">
+      </div>
+
+      <div class="lightbox-details">
+
+        <span class="lightbox-category" id="lightboxCategory">
+          DESIGN CATEGORY
+        </span>
+
+        <h3 id="lightboxTitle">
+          Design Title
+        </h3>
+
+        <p id="lightboxDescription">
+          Design description.
+        </p>
+
+        <div class="lightbox-gold-line"></div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================================
+       PREMIUM FOOTER
+  ================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="footer-logo">
+            <img
+              src="images/prince-kelly-creative-logo-new.png"
+              alt="Prince Kelly Creative Logo">
+          </a>
+
+          <p>
+            Designs that make your brand impossible to ignore.
+            Creative solutions built around quality, purpose and value.
+          </p>
+
+        </div>
+
+        <div class="footer-links">
+          <h4>EXPLORE</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>GET IN TOUCH</h4>
+          <a href="tel:+2349150581205">+234 915 058 1205</a>
+          <a href="https://wa.me/2349167339126"
+             target="_blank"
+             rel="noopener noreferrer">WhatsApp Us</a>
+          <a href="mailto:princekellysgraphics@gmail.com">
+            princekellysgraphics@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+
+        <p>
+          &copy; <span id="year">2026</span>
+          Prince Kelly Creative. All rights reserved.
+        </p>
+
+        <a href="#top" class="footer-back-top">
+          Back to Top ↑
+        </a>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================================
+       PORTFOLIO-ONLY JAVASCRIPT
+       Shared navigation is in script.js
+  ================================== -->
+
+  <script>
+    // PORTFOLIO CATEGORY SUBTITLES
+
+    const categorySubtitles = {
+      "Logo Design & Branding":
+        "Distinctive identities. Memorable brands.",
+
+      "Flyers & Promotional Designs":
+        "Creative visuals that make every message stand out.",
+
+      "Social Media Graphics":
+        "Designed to capture attention and build engagement.",
+
+      "Restaurant & Food Graphics":
+        "Visuals that make every offering more appealing.",
+
+      "Church & Religious Designs":
+        "Thoughtful designs for meaningful messages.",
+
+      "Events & Political Designs":
+        "Bold communication for campaigns and occasions."
+    };
+
+    document.querySelectorAll(".gallery-heading").forEach(heading => {
+
+      const title = heading.querySelector("h3").textContent.trim();
+      const subtitleText = categorySubtitles[title];
+
+      if (subtitleText) {
+        const subtitle = document.createElement("p");
+
+        subtitle.className = "gallery-subtitle";
+        subtitle.textContent = subtitleText;
+
+        heading.appendChild(subtitle);
+      }
+
+    });
+
+
+    // PORTFOLIO LIGHTBOX
+
+    const lightbox = document.getElementById("portfolioLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxCategory = document.getElementById("lightboxCategory");
+    const lightboxDescription = document.getElementById("lightboxDescription");
+    const closeButton = document.getElementById("lightboxClose");
+
+    const portfolioCards = document.querySelectorAll(".portfolio-card");
+
+    let previouslyFocusedElement = null;
+
+
+    function openLightbox(card) {
+
+      const image = card.querySelector("img");
+
+      previouslyFocusedElement = document.activeElement;
+
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+
+      lightboxTitle.textContent = card.dataset.title;
+      lightboxCategory.textContent = card.dataset.category;
+      lightboxDescription.textContent = card.dataset.description;
+
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
+      closeButton.focus();
+
+    }
+
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = "";
+
+      lightboxImage.src = "";
+
+      if (previouslyFocusedElement) {
+        previouslyFocusedElement.focus();
+      }
+
+    }
+
+
+    portfolioCards.forEach(card => {
+
+      card.addEventListener("click", () => {
+        openLightbox(card);
+      });
+
+      card.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(card);
+        }
+
+      });
+
+    });
+
+
+    closeButton.addEventListener("click", closeLightbox);
+
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+
+    document.addEventListener("keydown", event => {
+
+      if (
+        event.key === "Escape" &&
+        lightbox.classList.contains("active")
+      ) {
+        closeLightbox();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

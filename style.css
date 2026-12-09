@@ -1,0 +1,2648 @@
+
+/* =====================================================
+   PRINCE KELLY CREATIVE
+   COMPLETE WEBSITE STYLESHEET
+   Premium | Responsive | Navy & Gold
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+  --navy: #071a36;
+  --navy-dark: #041226;
+  --navy-light: #102b50;
+  --gold: #d5aa48;
+  --gold-light: #f1d27e;
+  --white: #ffffff;
+  --light: #f5f7fa;
+  --cream: #f7f2e7;
+  --text: #555f6d;
+  --border: rgba(7, 26, 54, 0.10);
+
+  --container-width: 1150px;
+  --section-space: 100px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(var(--container-width), 90%);
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding: var(--section-space) 0;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   2. HEADER AND NAVIGATION
+===================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding-top: 58px;
+  overflow: visible;
+
+  background: var(--navy);
+
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.18);
+
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+/* Pages without Christmas lights do not need extra top space */
+
+.header:not(:has(.christmas-lights)) {
+  padding-top: 0;
+}
+
+/* Header hides when scrolling down */
+
+.header.header--hidden {
+  transform: translateY(-110%);
+}
+
+/* Navigation layout */
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 155px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-menu a {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--gold-light);
+}
+
+.nav-menu .nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--navy);
+  transition: all var(--transition);
+}
+
+.nav-menu .nav-button:hover {
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 27px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =====================================================
+   3. CHRISTMAS LIGHTS
+===================================================== */
+
+.christmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 58px;
+  pointer-events: none;
+}
+
+.christmas-lights svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.christmas-lights svg g {
+  filter: drop-shadow(
+    0 0 3px rgba(241, 210, 126, 0.3)
+  );
+}
+
+.christmas-lights svg g > g ellipse {
+  animation: christmas-flash 1.8s steps(1, end) infinite;
+}
+
+.christmas-lights svg g > g:nth-child(3n) ellipse {
+  animation-delay: 0.6s;
+}
+
+.christmas-lights svg g > g:nth-child(3n + 1) ellipse {
+  animation-delay: 1.2s;
+}
+
+@keyframes christmas-flash {
+  0%, 45%, 100% {
+    filter: brightness(0.7);
+    opacity: 0.45;
+  }
+
+  50%, 90% {
+    filter: brightness(1.8);
+    opacity: 1;
+  }
+}
+
+
+/* =====================================================
+   4. PREMIUM BUTTON SYSTEM
+===================================================== */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 16px 27px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Gold 3D button */
+
+.btn-gold {
+  border-color: #f5dfa5;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255,255,255,0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f5dfa5,
+      #d5aa48 55%,
+      #bd8b2e
+    );
+
+  color: var(--navy);
+
+  box-shadow:
+    0 6px 0 #93691f,
+    0 9px 18px rgba(0,0,0,0.22),
+    inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+.btn-gold::after {
+  content: "↗";
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 0 #93691f,
+    0 14px 24px rgba(0,0,0,0.25),
+    inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+.btn-gold:hover::after {
+  transform: translate(3px, -3px);
+}
+
+.btn-gold:active {
+  transform: translateY(4px);
+
+  box-shadow:
+    0 2px 0 #93691f,
+    0 4px 9px rgba(0,0,0,0.2);
+}
+
+/* Gold outline-style button */
+
+.btn-outline {
+  border-color: #f5dfa5;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255,255,255,0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f5dfa5,
+      #d5aa48 55%,
+      #bd8b2e
+    );
+
+  color: var(--navy);
+
+  box-shadow:
+    0 6px 0 #93691f,
+    0 9px 18px rgba(0,0,0,0.22),
+    inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+.btn-outline::after {
+  content: "→";
+  font-size: 19px;
+  transition: transform 0.25s ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-3px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff0c2,
+      #e4bd65 55%,
+      #c99a3c
+    );
+
+  box-shadow:
+    0 9px 0 #93691f,
+    0 14px 24px rgba(0,0,0,0.25),
+    inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+.btn-outline:hover::after {
+  transform: translateX(5px);
+}
+
+.btn-outline:active {
+  transform: translateY(4px);
+
+  box-shadow:
+    0 2px 0 #93691f,
+    0 4px 9px rgba(0,0,0,0.2);
+}
+
+/* Dark button */
+
+.btn-dark {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+
+/* =====================================================
+   5. HOMEPAGE HERO
+===================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 680px;
+
+  background-image: url("./images/pkc-main-banner.jpeg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(7, 26, 54, 0.82) 0%,
+    rgba(7, 26, 54, 0.58) 55%,
+    rgba(7, 26, 54, 0.25) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  color: var(--white);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  max-width: 750px;
+  margin: 25px 0;
+
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero h1 span,
+.intro h2 span,
+.section-heading h2 span,
+.cta h2 span {
+  color: var(--gold);
+}
+
+.hero-content > p {
+  max-width: 580px;
+  margin-bottom: 32px;
+
+  color: #e1e6ee;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+
+/* =====================================================
+   6. INTRODUCTION SECTION
+===================================================== */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.intro h2 {
+  margin-bottom: 25px;
+  font-size: clamp(32px, 4vw, 45px);
+  line-height: 1.2;
+}
+
+.intro-text p {
+  margin-bottom: 18px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 15px;
+
+  color: var(--navy);
+  font-weight: 700;
+
+  transition: color var(--transition);
+}
+
+.text-link:hover {
+  color: var(--gold);
+}
+
+.intro-image {
+  height: 430px;
+  overflow: hidden;
+  border-radius: 8px;
+
+  box-shadow: 15px 15px 0 var(--gold);
+}
+
+.intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* =====================================================
+   7. SECTION HEADINGS
+===================================================== */
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 15px;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+}
+
+.section-heading p {
+  color: var(--text);
+  font-size: 15px;
+}
+
+
+/* =====================================================
+   8. SERVICES
+===================================================== */
+
+.services {
+  background: var(--cream);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  padding: 35px 28px;
+
+  border-bottom: 3px solid transparent;
+  border-radius: 7px;
+
+  background: var(--white);
+
+  box-shadow: 0 8px 30px rgba(7, 26, 54, 0.05);
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-bottom-color: var(--gold);
+  box-shadow: 0 14px 35px rgba(7, 26, 54, 0.09);
+}
+
+.service-number {
+  margin-bottom: 15px;
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.service-card p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.center-button {
+  margin-top: 45px;
+  text-align: center;
+}
+
+
+/* =====================================================
+   9. HOMEPAGE PORTFOLIO PREVIEW
+===================================================== */
+
+.portfolio {
+  background: #eef1f6;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.portfolio-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 260px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+
+  transition: transform var(--transition);
+}
+
+.portfolio-placeholder span {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.portfolio-card:hover .portfolio-placeholder {
+  transform: translateY(-5px);
+}
+
+.portfolio-card h3 {
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+.portfolio-card > p {
+  color: var(--text);
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   10. HOMEPAGE CALL TO ACTION
+===================================================== */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(213, 170, 72, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(213, 170, 72, 0.10),
+      transparent 35%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    var(--navy);
+
+  color: var(--white);
+  text-align: center;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  margin: auto;
+}
+
+.cta h2 {
+  margin: 15px 0;
+  font-size: clamp(32px, 4vw, 45px);
+  line-height: 1.2;
+}
+
+.cta p {
+  margin-bottom: 30px;
+  color: #d7deea;
+}
+
+
+/* =====================================================
+   11. FOOTER
+===================================================== */
+
+.footer {
+  padding-top: 55px;
+  background: var(--navy-dark);
+  color: var(--white);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.footer-content h3 {
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.footer-content h3 span {
+  color: var(--gold);
+}
+
+.footer-content p {
+  margin-top: 8px;
+  color: #b8c1ce;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #d7deea;
+  font-size: 13px;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.copyright {
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #aab5c5;
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* =====================================================
+   12. SCROLL REVEAL — IMMEDIATE VISIBILITY
+===================================================== */
+
+/*
+   Content no longer waits for a scroll animation.
+   All reveal elements remain visible immediately.
+*/
+
+.reveal,
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+
+/* =====================================================
+   13. PORTFOLIO PAGE — HERO
+===================================================== */
+
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 125px 20px 115px;
+
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(213, 170, 72, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(213, 170, 72, 0.12),
+      transparent 35%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    var(--navy);
+
+  color: var(--white);
+  text-align: center;
+}
+
+.portfolio-hero::before,
+.portfolio-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(213, 170, 72, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portfolio-hero::before {
+  top: -190px;
+  right: -100px;
+  width: 380px;
+  height: 380px;
+}
+
+.portfolio-hero::after {
+  bottom: -160px;
+  left: -80px;
+  width: 280px;
+  height: 280px;
+}
+
+.portfolio-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: auto;
+}
+
+.portfolio-hero .eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.portfolio-hero h1 {
+  margin: 24px 0;
+  color: var(--white);
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.12;
+}
+
+.portfolio-hero h1 span {
+  color: var(--gold);
+}
+
+.portfolio-hero p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+
+  color: #d7deea;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   14. PORTFOLIO PAGE — MAIN AREA
+===================================================== */
+
+.portfolio-page {
+  position: relative;
+  padding: 90px 0;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(213, 170, 72, 0.07),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(20, 55, 95, 0.08),
+      transparent 35%
+    ),
+    #f4f2ed;
+}
+
+
+/* =====================================================
+   15. PORTFOLIO INTRODUCTION
+===================================================== */
+
+.portfolio-intro {
+  max-width: 800px;
+  margin: 0 auto 65px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.portfolio-intro .eyebrow {
+  color: #a47b2c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.portfolio-intro h1,
+.portfolio-intro h2 {
+  margin: 18px 0;
+  color: var(--navy);
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1.2;
+}
+
+.portfolio-intro p {
+  color: #667080;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Standalone portfolio introduction variant */
+
+.portfolio-intro:not(.portfolio-page .portfolio-intro) {
+  padding: 95px 20px 65px;
+}
+
+
+/* =====================================================
+   16. PORTFOLIO CATEGORIES
+===================================================== */
+
+.portfolio-categories {
+  padding: 25px 20px 100px;
+  background: #f7f2e7;
+}
+
+.portfolio-categories .container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+
+/* =====================================================
+   17. PORTFOLIO ACCORDION
+===================================================== */
+
+.portfolio-accordion {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 24px;
+
+  border: 1px solid rgba(201, 160, 74, 0.38);
+  border-radius: 14px;
+
+  background: #0a1b33;
+
+  box-shadow:
+    0 8px 25px rgba(7, 26, 54, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.portfolio-accordion:hover {
+  box-shadow:
+    0 15px 35px rgba(7, 26, 54, 0.16),
+    0 0 20px rgba(213, 170, 72, 0.08);
+}
+
+.portfolio-accordion[open] {
+  border-color: rgba(213, 170, 72, 0.7);
+}
+
+.portfolio-accordion summary {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-height: 82px;
+  padding: 24px 30px;
+
+  list-style: none;
+  cursor: pointer;
+
+  color: #f8f1df;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.045),
+      transparent 35%,
+      rgba(213, 170, 72, 0.09) 100%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(
+      120deg,
+      #07172d,
+      #102b4c 55%,
+      #0a1c34
+    );
+
+  transition: color 0.3s ease;
+}
+
+.portfolio-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-accordion summary::marker {
+  content: "";
+}
+
+.portfolio-accordion summary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    #f3dc9c,
+    #b48632,
+    #f3dc9c
+  );
+
+  transition: width 0.35s ease;
+}
+
+.portfolio-accordion summary:hover::before,
+.portfolio-accordion[open] summary::before {
+  width: 7px;
+}
+
+.portfolio-accordion summary::after {
+  content: "+";
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(213, 170, 72, 0.55);
+  border-radius: 50%;
+
+  background: rgba(213, 170, 72, 0.08);
+  color: #f0d28a;
+
+  font-size: 23px;
+  font-weight: 400;
+
+  transition: all 0.3s ease;
+}
+
+.portfolio-accordion[open] summary::after {
+  content: "−";
+  transform: rotate(180deg);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.portfolio-accordion[open] summary {
+  border-bottom: 1px solid rgba(213, 170, 72, 0.35);
+  color: #f5d993;
+}
+
+
+/* Existing category labels */
+
+.category-number {
+  color: #c49a3d;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.category-title {
+  flex: 1;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.category-action {
+  color: #b9c1ce;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(213, 170, 72, 0.55);
+  border-radius: 50%;
+
+  background: rgba(213, 170, 72, 0.08);
+  color: var(--gold-light);
+
+  font-size: 23px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.portfolio-accordion[open] .category-icon {
+  transform: rotate(45deg);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+
+/* =====================================================
+   18. PORTFOLIO CATEGORY CONTENT
+===================================================== */
+
+.portfolio-details {
+  padding: 25px 30px 35px;
+  border-top: 1px solid #edf0f4;
+  background: #ffffff;
+}
+
+.category-description {
+  max-width: 760px;
+  margin: 0 0 30px;
+
+  color: #697486;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   19. PORTFOLIO GALLERY
+===================================================== */
+
+.portfolio-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  padding: 30px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(213, 170, 72, 0.045),
+      transparent 40%
+    ),
+    #ffffff;
+}
+
+.portfolio-page .portfolio-card {
+  overflow: hidden;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  background: #f7f8fa;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.portfolio-page .portfolio-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px rgba(7, 26, 54, 0.12);
+}
+
+.portfolio-page .portfolio-card img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #eef1f6;
+
+  transition: transform 0.5s ease;
+}
+
+.portfolio-page .portfolio-card:hover img {
+  transform: scale(1.04);
+}
+
+.portfolio-card-info {
+  position: relative;
+  z-index: 1;
+  padding: 18px;
+  background: var(--white);
+}
+
+.portfolio-card-info h3 {
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.portfolio-card-info p {
+  margin: 0;
+  color: #b28a32;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+
+/* Portfolio item variant */
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid #e7e2d8;
+  border-radius: 12px;
+
+  background: var(--white);
+
+  box-shadow: 0 5px 18px rgba(7, 26, 54, 0.06);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 16px 35px rgba(7, 26, 54, 0.14),
+    0 0 0 1px rgba(213, 170, 72, 0.3);
+}
+
+.portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 300px;
+
+  object-fit: contain;
+
+  background: linear-gradient(
+    135deg,
+    #f5f3ee,
+    #ebe8e0
+  );
+
+  transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.035);
+}
+
+.portfolio-item p {
+  margin: 0;
+  padding: 17px 15px;
+
+  border-top: 1px solid #eee9df;
+
+  background: var(--white);
+  color: #102442;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+
+/* =====================================================
+   20. PORTFOLIO CALL TO ACTION
+===================================================== */
+
+.portfolio-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 85px 30px;
+  margin-top: 85px;
+
+  border: 1px solid rgba(213, 170, 72, 0.4);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(213, 170, 72, 0.13),
+      transparent 35%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    linear-gradient(
+      125deg,
+      #06152a,
+      #102d50,
+      #07172d
+    );
+
+  box-shadow: 0 18px 45px rgba(7, 26, 54, 0.16);
+
+  color: var(--white);
+  text-align: center;
+}
+
+.portfolio-cta .eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.portfolio-cta h2 {
+  margin-bottom: 20px;
+  color: #e6c47b;
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.portfolio-cta p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #e0e5ed;
+  line-height: 1.9;
+}
+
+.portfolio-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 34px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    135deg,
+    #f0d58f,
+    #c59a47
+  );
+
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 5px 18px rgba(213, 170, 72, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+.portfolio-cta a:hover {
+  transform: translateY(-4px);
+  background: var(--white);
+  box-shadow: 0 10px 25px rgba(213, 170, 72, 0.25);
+}
+
+
+/* =====================================================
+   21. RESPONSIVE — TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+
+  :root {
+    --section-space: 80px;
+  }
+
+  .nav-menu {
+    gap: 18px;
+  }
+
+  .intro-grid {
+    gap: 35px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-page .portfolio-card img {
+    height: 230px;
+  }
+
+  .portfolio-item img {
+    height: 260px;
+  }
+
+}
+
+
+/* =====================================================
+   22. RESPONSIVE — MOBILE NAVIGATION
+===================================================== */
+
+@media (max-width: 768px) {
+
+  :root {
+    --section-space: 75px;
+  }
+
+  .header {
+    padding-top: 48px;
+  }
+
+  /* Keep non-home pages free of unnecessary top spacing */
+  .header:not(:has(.christmas-lights)) {
+    padding-top: 0;
+  }
+
+  .navbar {
+    min-height: 75px;
+  }
+
+  .logo img {
+    width: 145px;
+    max-height: 60px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    padding: 15px 5% 25px;
+
+    border-top: 1px solid rgba(213, 170, 72, 0.25);
+
+    background: var(--navy-dark);
+
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 13px 0;
+    color: var(--white);
+  }
+
+  .nav-menu a:hover,
+  .nav-menu a.active {
+    color: var(--gold-light);
+  }
+
+  .nav-menu .nav-button {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 570px;
+    background-position: center center;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-image {
+    height: 300px;
+  }
+
+  .service-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-placeholder {
+    height: 230px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+}
+
+
+/* =====================================================
+   23. RESPONSIVE — PORTFOLIO TABLET AND MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .portfolio-hero {
+    padding: 90px 20px;
+  }
+
+  .portfolio-hero p {
+    font-size: 15px;
+  }
+
+  .portfolio-page {
+    padding: 60px 0;
+  }
+
+  .portfolio-intro {
+    margin-bottom: 40px;
+  }
+
+  .portfolio-intro:not(.portfolio-page .portfolio-intro) {
+    padding: 70px 20px 45px;
+  }
+
+  .portfolio-categories {
+    padding: 20px 15px 70px;
+  }
+
+  .portfolio-accordion {
+    margin-bottom: 18px;
+  }
+
+  .portfolio-accordion summary {
+    min-height: 72px;
+    gap: 12px;
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .category-title {
+    font-size: 16px;
+  }
+
+  .category-action {
+    display: none;
+  }
+
+  .category-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .portfolio-details {
+    padding: 20px 18px 25px;
+  }
+
+  .portfolio-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .portfolio-page .portfolio-card img {
+    height: 190px;
+  }
+
+  .portfolio-item img {
+    height: 240px;
+  }
+
+  .portfolio-card-info {
+    padding: 12px;
+  }
+
+  .portfolio-card-info h3 {
+    font-size: 13px;
+  }
+
+  .portfolio-cta {
+    padding: 60px 22px;
+    margin-top: 60px;
+  }
+
+}
+
+
+/* =====================================================
+   24. RESPONSIVE — SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .portfolio-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-page .portfolio-card img {
+    height: 250px;
+  }
+
+  .portfolio-item img {
+    height: 290px;
+  }
+
+  .portfolio-accordion summary {
+    padding: 18px 15px;
+  }
+
+  .category-title {
+    font-size: 15px;
+  }
+
+  .portfolio-details {
+    padding: 15px 12px 22px;
+  }
+
+  .portfolio-cta {
+    padding: 50px 18px;
+  }
+
+}
+
+
+/* =====================================================
+   25. ACCESSIBILITY AND MOTION
+===================================================== */
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .header,
+  .header.header--hidden {
+    transform: none;
+  }
+
+}
+
+/* =====================================================
+   26. PKC PREMIUM CHRISTMAS WELCOME POPUP
+===================================================== */
+
+.pkc-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(2, 9, 20, 0.82);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.pkc-popup.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pkc-popup-dialog {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+
+  width: min(920px, 100%);
+  min-height: 520px;
+
+  border: 1px solid rgba(213, 170, 72, 0.65);
+  border-radius: 13px;
+
+  background: #071a36;
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.5),
+    0 0 0 6px rgba(213, 170, 72, 0.06);
+
+  transform: translateY(25px) scale(0.97);
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.pkc-popup.is-visible .pkc-popup-dialog {
+  transform: translateY(0) scale(1);
+}
+
+
+/* ARTWORK PANEL */
+
+.pkc-popup-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 520px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 18, 38, 0.02) 10%,
+      rgba(4, 18, 38, 0.28) 48%,
+      rgba(4, 18, 38, 0.92) 100%
+    ),
+    url("./images/Food%20Restaurant%20Instagram%20Post%20Template.png")
+    center / cover no-repeat;
+}
+
+.pkc-popup-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(213, 170, 72, 0.16),
+      transparent 45%
+    );
+}
+
+.pkc-popup-art::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+
+  border: 1px solid rgba(241, 210, 126, 0.48);
+  pointer-events: none;
+}
+
+.pkc-popup-art-caption {
+  position: absolute;
+  right: 35px;
+  bottom: 35px;
+  left: 35px;
+  z-index: 2;
+}
+
+.pkc-popup-art-caption span {
+  display: inline-block;
+  margin-bottom: 10px;
+
+  color: #f1d27e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.pkc-popup-art-caption h3 {
+  max-width: 350px;
+
+  color: #ffffff;
+  font-size: clamp(25px, 3vw, 39px);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+
+/* CONTENT PANEL */
+
+.pkc-popup-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 58px 43px 45px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(213, 170, 72, 0.13),
+      transparent 38%
+    ),
+    linear-gradient(
+      145deg,
+      #102b50,
+      #071a36 68%,
+      #041226
+    );
+
+  color: #ffffff;
+}
+
+.pkc-popup-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f1d27e,
+    #bd8b2e,
+    transparent
+  );
+}
+
+.pkc-popup-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 30px;
+}
+
+.pkc-popup-brand img {
+  width: 47px;
+  height: 47px;
+  object-fit: contain;
+}
+
+.pkc-popup-brand span {
+  color: #f1d27e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pkc-popup-welcome {
+  margin-bottom: 9px;
+
+  color: #d5aa48;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.pkc-popup-content h2 {
+  margin-bottom: 14px;
+
+  color: #ffffff;
+  font-size: clamp(27px, 3vw, 37px);
+  line-height: 1.13;
+  font-weight: 800;
+}
+
+.pkc-popup-intro {
+  margin-bottom: 26px;
+
+  color: #cbd4e0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* DISCOUNT FEATURE */
+
+.pkc-popup-offer {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 25px;
+  padding: 19px 20px 17px;
+
+  border: 1px solid rgba(241, 210, 126, 0.55);
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(213, 170, 72, 0.18),
+      rgba(213, 170, 72, 0.035)
+    );
+}
+
+.pkc-popup-offer::after {
+  content: "20";
+
+  position: absolute;
+  top: -28px;
+  right: 8px;
+
+  color: rgba(241, 210, 126, 0.075);
+  font-size: 115px;
+  font-weight: 900;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.pkc-popup-offer-label {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  margin-bottom: 3px;
+
+  color: #f1d27e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pkc-popup-discount {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+
+  color: #ffffff;
+  font-size: 51px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.pkc-popup-discount span {
+  color: #f1d27e;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.pkc-popup-offer-note {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  margin-top: 5px;
+
+  color: #dce3ed;
+  font-size: 11px;
+}
+
+
+/* BOOKING BUTTON */
+
+.pkc-popup-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 53px;
+  padding: 14px 20px;
+
+  border: 1px solid #f5dfa5;
+  border-radius: 5px;
+
+  background: linear-gradient(
+    135deg,
+    #f5dfa5,
+    #d5aa48 55%,
+    #bd8b2e
+  );
+
+  color: #071a36;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+
+  box-shadow:
+    0 5px 0 #93691f,
+    0 9px 20px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.pkc-popup-button::after {
+  content: "↗";
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.pkc-popup-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+
+  box-shadow:
+    0 8px 0 #93691f,
+    0 13px 24px rgba(0, 0, 0, 0.24);
+}
+
+.pkc-popup-button:hover::after {
+  transform: translate(3px, -3px);
+}
+
+.pkc-popup-expiry {
+  margin-top: 16px;
+
+  color: #b7c3d3;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+
+/* CLOSE BUTTON */
+
+.pkc-popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  background: rgba(4, 18, 38, 0.75);
+  color: #ffffff;
+
+  font-size: 23px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pkc-popup-close:hover {
+  transform: rotate(90deg);
+  border-color: #f1d27e;
+  background: #d5aa48;
+  color: #071a36;
+}
+
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+
+  .pkc-popup {
+    padding: 15px;
+  }
+
+  .pkc-popup-dialog {
+    grid-template-columns: 1fr;
+    width: min(460px, 100%);
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+  }
+
+  .pkc-popup-art {
+    min-height: 230px;
+    background-position: center 40%;
+  }
+
+  .pkc-popup-art::after {
+    inset: 11px;
+  }
+
+  .pkc-popup-art-caption {
+    right: 25px;
+    bottom: 23px;
+    left: 25px;
+  }
+
+  .pkc-popup-art-caption h3 {
+    max-width: 300px;
+    font-size: 27px;
+  }
+
+  .pkc-popup-content {
+    padding: 32px 27px 30px;
+  }
+
+  .pkc-popup-brand {
+    margin-bottom: 20px;
+  }
+
+  .pkc-popup-content h2 {
+    font-size: 29px;
+  }
+
+  .pkc-popup-intro {
+    margin-bottom: 19px;
+  }
+
+  .pkc-popup-offer {
+    margin-bottom: 21px;
+  }
+
+  .pkc-popup-discount {
+    font-size: 45px;
+  }
+
+  .pkc-popup-close {
+    top: 12px;
+    right: 12px;
+  }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .pkc-popup {
+    padding: 9px;
+  }
+
+  .pkc-popup-dialog {
+    max-height: 94vh;
+  }
+
+  .pkc-popup-art {
+    min-height: 190px;
+  }
+
+  .pkc-popup-content {
+    padding: 27px 21px 25px;
+  }
+
+  .pkc-popup-content h2 {
+    font-size: 26px;
+  }
+
+  .pkc-popup-discount {
+    font-size: 41px;
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pkc-popup,
+  .pkc-popup-dialog,
+  .pkc-popup-close,
+  .pkc-popup-button {
+    transition: none;
+  }
+
+}
+
+/* =====================================================
+   HOMEPAGE RESOURCES PREVIEW
+===================================================== */
+
+.home-resources {
+  padding: 85px 6%;
+  background: #f7f8fb;
+}
+
+.home-resources-heading {
+  max-width: 720px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.home-resources-heading > span {
+  color: #b58b2f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.home-resources-heading h2 {
+  color: #071a36;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.25;
+  margin: 13px 0;
+}
+
+.home-resources-heading p {
+  color: #647084;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-resources-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.home-resource-card {
+  background: #fff;
+  border: 1px solid #e7eaf0;
+  border-radius: 12px;
+  padding: 27px;
+  box-shadow: 0 8px 25px rgba(7, 26, 54, .045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.home-resource-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(7, 26, 54, .09);
+}
+
+.home-resource-card > span {
+  color: #b58b2f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-resource-card h3 {
+  color: #071a36;
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 13px 0;
+}
+
+.home-resource-card p {
+  color: #647084;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.home-resource-card a {
+  color: #9a7425;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-resource-card a:hover {
+  text-decoration: underline;
+}
+
+.home-resources-action {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.home-resources-action a {
+  display: inline-block;
+  background: #071a36;
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.home-resources-action a:hover {
+  background: #102b50;
+}
+
+.home-resources-action a span {
+  color: #d5aa48;
+  margin-left: 6px;
+}
+
+@media (max-width: 800px) {
+  .home-resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-resources {
+    padding: 60px 6%;
+  }
+
+  .home-resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-resource-card {
+    padding: 23px;
+  }
+}
+
+/* =====================================================
+   PREMIUM HOMEPAGE FOOTER
+===================================================== */
+
+.home-footer {
+  background: #041226;
+  color: #ffffff;
+  border-top: 2px solid #d5aa48;
+  margin-top: 0;
+}
+
+.home-footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 0.85fr 1fr 1.3fr;
+  gap: 45px;
+  padding-top: 70px;
+  padding-bottom: 65px;
+}
+
+.home-footer-brand {
+  max-width: 290px;
+}
+
+.home-footer-logo {
+  width: 185px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.home-footer-brand p {
+  color: #b9c4d3;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 0 24px;
+}
+
+.home-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #071a36;
+  background: #d5aa48;
+  padding: 12px 18px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.home-footer-cta:hover {
+  background: #f1d27e;
+  transform: translateY(-2px);
+}
+
+.home-footer-cta span {
+  font-size: 17px;
+}
+
+.home-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.home-footer-column h2 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  margin: 5px 0 9px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.home-footer-column h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30px;
+  height: 2px;
+  background: #d5aa48;
+}
+
+.home-footer-column > a {
+  color: #b9c4d3;
+  font-size: 12px;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.home-footer-column > a:hover {
+  color: #f1d27e;
+  transform: translateX(3px);
+}
+
+.home-footer-contact > p {
+  color: #b9c4d3;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: -3px 0 5px;
+}
+
+.home-footer-contact > a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.home-footer-contact > a span {
+  color: #d5aa48;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  background: #030e1e;
+}
+
+.home-footer-bottom-inner {
+  min-height: 68px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-footer-bottom p {
+  color: #9daabd;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.home-footer-bottom p span {
+  color: #d5aa48;
+}
+
+.home-footer-bottom .footer-back-top {
+  color: #d5aa48;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: color .2s ease;
+}
+
+.home-footer-bottom .footer-back-top:hover {
+  color: #ffffff;
+}
+
+.home-footer-bottom .footer-back-top span {
+  font-size: 18px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .home-footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 45px 35px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 560px) {
+  .home-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    padding-top: 50px;
+    padding-bottom: 45px;
+  }
+
+  .home-footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  .home-footer-logo {
+    width: 165px;
+  }
+
+  .home-footer-column h2 {
+    font-size: 13px;
+  }
+
+  .home-footer-column > a,
+  .home-footer-contact > p {
+    font-size: 11px;
+  }
+
+  .home-footer-bottom-inner {
+    min-height: auto;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .home-footer-brand {
+    grid-column: auto;
+  }
+}

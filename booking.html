@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Book a graphic design, branding, video editing or website design project with Prince Kelly Creative.">
+  <meta name="theme-color" content="#07172d">
+
+  <title>Book a Project | Prince Kelly Creative</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="script.js" defer></script>
+
+  <style>
+    :root {
+      --booking-navy: #07172d;
+      --booking-navy-light: #102b4c;
+      --booking-gold: #d5aa48;
+      --booking-gold-light: #f0d99d;
+      --booking-ivory: #f7f4ed;
+      --booking-text: #17283d;
+      --booking-muted: #718096;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #top {
+      scroll-margin-top: 0;
+    }
+
+    .booking-section {
+      min-height: 80vh;
+      padding: 100px 20px 90px;
+      background: var(--booking-ivory);
+    }
+
+    .booking-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .booking-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .booking-heading .eyebrow {
+      color: #a77b2b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .booking-heading h1 {
+      color: var(--booking-navy);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .booking-heading p {
+      color: var(--booking-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .booking-form {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(213,170,72,0.25);
+      box-shadow: 0 15px 40px rgba(7,23,45,0.08);
+    }
+
+    .booking-form h2 {
+      color: var(--booking-navy);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .booking-form .form-intro {
+      color: var(--booking-muted);
+      font-size: 13px;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 20px;
+    }
+
+    .booking-field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .booking-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .booking-field label {
+      color: var(--booking-navy-light);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .booking-field label span {
+      color: #b68b32;
+    }
+
+    .booking-field input,
+    .booking-field select,
+    .booking-field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 14px 15px;
+      border: 1px solid #e2e1dc;
+      border-radius: 6px;
+      background: #f8f7f3;
+      color: var(--booking-text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .booking-field input:hover,
+    .booking-field select:hover,
+    .booking-field textarea:hover {
+      border-color: rgba(213,170,72,0.6);
+    }
+
+    .booking-field input:focus,
+    .booking-field select:focus,
+    .booking-field textarea:focus {
+      background: #fff;
+      border-color: var(--booking-gold);
+      box-shadow: 0 0 0 4px rgba(213,170,72,0.12);
+    }
+
+    .booking-field input::placeholder,
+    .booking-field textarea::placeholder {
+      color: #9ba4ae;
+      font-size: 11px;
+    }
+
+    .booking-field select {
+      cursor: pointer;
+    }
+
+    .booking-field textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .booking-field small {
+      color: #85909d;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .booking-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 28px;
+      padding: 17px 22px;
+      border: 1px solid var(--booking-gold);
+      border-radius: 6px;
+      background: linear-gradient(110deg, #07172d, #102b4c);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .booking-submit:hover {
+      background: linear-gradient(110deg, #102b4c, #173b61);
+      box-shadow: 0 10px 24px rgba(7,23,45,0.15);
+      transform: translateY(-3px);
+    }
+
+    .booking-submit span {
+      color: var(--booking-gold-light);
+      font-size: 19px;
+      transition: transform 0.3s ease;
+    }
+
+    .booking-submit:hover span {
+      transform: translateX(5px);
+    }
+
+    .booking-note {
+      color: #85909d;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .booking-message {
+      display: none;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 7px;
+      background: #f5f0e3;
+      border: 1px solid rgba(213,170,72,0.45);
+      border-left: 4px solid var(--booking-gold);
+      color: var(--booking-navy);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .booking-message.visible {
+      display: block;
+    }
+
+    .booking-message strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .booking-whatsapp-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border-radius: 4px;
+      background: #102b4c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.25s ease;
+    }
+
+    .booking-whatsapp-link:hover {
+      background: #17466f;
+    }
+
+    /* MOBILE NAVIGATION */
+
+    @media (max-width: 768px) {
+      .header .container.navbar {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .menu-toggle {
+        display: block;
+        order: 1;
+        border: none !important;
+        outline: none;
+        box-shadow: none !important;
+        background: transparent !important;
+        color: #f0d99d;
+        font-size: 27px;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .logo {
+        order: 2;
+        margin-left: auto;
+      }
+
+      .logo img {
+        width: 155px;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 20px;
+        background: #07172d;
+        border-top: 1px solid rgba(213,170,72,0.3);
+        z-index: 1000;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 14px 0;
+        color: #fff;
+      }
+
+      .nav-menu a:hover,
+      .nav-menu a.active {
+        color: #d5aa48;
+      }
+
+      .nav-menu .nav-button {
+        width: auto;
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .booking-section {
+        padding: 75px 16px 65px;
+      }
+
+      .booking-heading {
+        margin-bottom: 32px;
+      }
+
+      .booking-heading h1 {
+        letter-spacing: -1px;
+      }
+
+      .booking-heading p {
+        font-size: 13px;
+      }
+
+      .booking-form {
+        padding: 26px 20px;
+      }
+
+      .booking-form h2 {
+        font-size: 20px;
+      }
+
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .booking-field.full-width {
+        grid-column: auto;
+      }
+
+      .booking-submit {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .booking-form {
+        padding: 22px 16px;
+      }
+
+      .booking-heading h1 {
+        font-size: 30px;
+      }
+    }
+
+    /* FAQ */
+
+    .booking-faq {
+      background: #f7f4ed;
+      padding: 75px 20px;
+    }
+
+    .booking-faq-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .booking-faq-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .booking-faq-heading span {
+      color: #a77b2b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .booking-faq-heading h2 {
+      color: #07172d;
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 12px 0;
+    }
+
+    .booking-faq-heading p {
+      color: #718096;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .booking-faq-item {
+      background: #fff;
+      border: 1px solid #e8e2d5;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .booking-faq-item summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 19px 20px;
+      color: #102b4c;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .booking-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .booking-faq-item summary::after {
+      content: "+";
+      color: #b68b32;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .booking-faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .booking-faq-answer {
+      padding: 0 20px 19px;
+      color: #718096;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .booking-faq-item[open] {
+      border-color: rgba(213,170,72,0.7);
+    }
+
+    @media (max-width: 600px) {
+      .booking-faq {
+        padding: 55px 16px;
+      }
+
+      .booking-faq-item summary {
+        padding: 17px 15px;
+        font-size: 12px;
+      }
+
+      .booking-faq-answer {
+        padding: 0 15px 17px;
+      }
+    }
+
+    /* FOOTER */
+
+    .booking-footer {
+      position: relative;
+      overflow: hidden;
+      background: #061326;
+      color: #fff;
+      padding: 55px 20px 22px;
+      border-top: 2px solid var(--booking-gold);
+    }
+
+    .booking-footer::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: -190px;
+      right: -80px;
+      border-radius: 50%;
+      background: rgba(213,170,72,0.07);
+      pointer-events: none;
+    }
+
+    .booking-footer-inner {
+      position: relative;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .booking-footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 45px;
+      padding-bottom: 38px;
+    }
+
+    .booking-footer-brand {
+      max-width: 390px;
+    }
+
+    .booking-footer-logo {
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .booking-footer-logo img {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .booking-footer-tagline {
+      color: #c2cad5;
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 330px;
+      margin: 0;
+    }
+
+    .booking-footer-contact {
+      min-width: 220px;
+    }
+
+    .booking-footer-contact h3 {
+      color: var(--booking-gold-light);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin: 7px 0 19px;
+    }
+
+    .booking-footer-contact a {
+      display: block;
+      color: #e1e6ed;
+      font-size: 12px;
+      line-height: 2.3;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .booking-footer-contact a:hover {
+      color: var(--booking-gold-light);
+    }
+
+    .booking-footer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .booking-footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-top: 20px;
+    }
+
+    .booking-footer-bottom p {
+      color: #9da9b9;
+      font-size: 10px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* BACK TO TOP BUTTON */
+
+    .booking-back-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 17px;
+      border: 1px solid rgba(213,170,72,0.45);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+      color: #f0d99d !important;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-decoration: none !important;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .booking-back-top .back-top-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: rgba(213,170,72,0.13);
+      color: #f0d99d;
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .booking-back-top:hover {
+      background: #d5aa48;
+      border-color: #d5aa48;
+      color: #07172d !important;
+      transform: translateY(-2px);
+    }
+
+    .booking-back-top:hover .back-top-arrow {
+      background: #07172d;
+      color: #f0d99d;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 600px) {
+      .booking-footer {
+        padding: 42px 20px 20px;
+      }
+
+      .booking-footer-main {
+        flex-direction: column;
+        gap: 30px;
+        padding-bottom: 28px;
+      }
+
+      .booking-footer-logo img {
+        width: 170px;
+      }
+
+      .booking-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .booking-footer-bottom p {
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .booking-submit,
+      .booking-field input,
+      .booking-field select,
+      .booking-field textarea,
+      .booking-back-top {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header" id="top">
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <img src="images/prince-kelly-creative-logo-new.png" alt="Prince Kelly Creative Logo">
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html" class="active" aria-current="page">Book a Project</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="booking-section">
+      <div class="booking-container">
+
+        <div class="booking-heading">
+          <div class="eyebrow">LET'S WORK TOGETHER</div>
+          <h1>Book a Project</h1>
+          <p>
+            Have a creative project in mind?
+            Tell us what you need, and let's create
+            something that makes your brand stand out.
+          </p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+
+          <h2>Project Information</h2>
+
+          <p class="form-intro">
+            Complete the form below with your details.
+            We'll review your request and get back to you.
+          </p>
+
+          <div class="booking-message" id="bookingMessage" role="status" aria-live="polite"></div>
+
+          <div class="booking-grid">
+
+            <div class="booking-field">
+              <label for="clientName">Full Name <span>*</span></label>
+              <input type="text" id="clientName" name="clientName" placeholder="Your full name" autocomplete="name" required>
+            </div>
+
+            <div class="booking-field">
+              <label for="clientEmail">Email Address <span>*</span></label>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="Your email address" autocomplete="email" required>
+            </div>
+
+            <div class="booking-field">
+              <label for="clientPhone">WhatsApp Number <span>*</span></label>
+              <input type="tel" id="clientPhone" name="clientPhone" placeholder="+234..." autocomplete="tel" required>
+            </div>
+
+            <div class="booking-field">
+              <label for="clientCountry">Country</label>
+              <input type="text" id="clientCountry" name="clientCountry" placeholder="Your country" autocomplete="country-name">
+            </div>
+
+            <div class="booking-field full-width">
+              <label for="serviceType">Select a Service <span>*</span></label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="">Choose a service</option>
+                <optgroup label="Graphic Design">
+                  <option value="Logo Design">Logo Design</option>
+                  <option value="Business Card Design">Business Card Design</option>
+                  <option value="Flyer Design">Flyer Design</option>
+                  <option value="Poster Design">Poster Design</option>
+                  <option value="Banner Design">Banner Design</option>
+                  <option value="Social Media Post Design">Social Media Post Design</option>
+                  <option value="Social Media Monthly Kit">Social Media Monthly Kit (12 Posts)</option>
+                  <option value="Brochure Design">Brochure Design</option>
+                  <option value="Letterhead Design">Letterhead Design</option>
+                  <option value="Brand Identity / Full Branding">Brand Identity / Full Branding</option>
+                  <option value="Album Cover Design">Album Cover Design</option>
+                  <option value="YouTube Thumbnail Design">YouTube Thumbnail Design</option>
+                  <option value="Menu Design">Menu Design</option>
+                  <option value="Invitation Card Design">Invitation Card Design</option>
+                  <option value="ID Card Design">ID Card Design</option>
+                  <option value="Roll Up Banner Design">Roll Up Banner Design</option>
+                  <option value="Packaging / Label Design">Packaging / Label Design</option>
+                  <option value="Graphic Design Package">Graphic Design Package</option>
+                </optgroup>
+                <optgroup label="Video Editing">
+                  <option value="Video Editing Package">Video Editing Package</option>
+                  <option value="Custom Video Editing">Custom Video Editing Project</option>
+                </optgroup>
+                <optgroup label="Website Design">
+                  <option value="Website Design Package">Website Design Package</option>
+                  <option value="Custom Website Design">Custom Website Project</option>
+                </optgroup>
+                <option value="Other / Custom Project">Other / Custom Project</option>
+              </select>
+            </div>
+
+            <div class="booking-field">
+              <label for="packageType">Preferred Package</label>
+              <select id="packageType" name="packageType">
+                <option value="">Choose if applicable</option>
+                <option value="Individual Service">Individual Service</option>
+                <option value="Basic">Basic Package</option>
+                <option value="Standard">Standard Package</option>
+                <option value="Premium">Premium Package</option>
+                <option value="Custom Project">Custom Project</option>
+                <option value="Not Sure Yet">Not Sure Yet</option>
+              </select>
+            </div>
+
+            <div class="booking-field">
+              <label for="budgetCurrency">Budget Currency</label>
+              <select id="budgetCurrency" name="budgetCurrency">
+                <option value="NGN">Nigerian Naira (NGN ₦)</option>
+                <option value="USD">US Dollar (USD $)</option>
+                <option value="EUR">Euro (EUR €)</option>
+              </select>
+            </div>
+
+            <div class="booking-field">
+              <label for="projectBudget">Estimated Budget</label>
+              <input type="number" id="projectBudget" name="projectBudget" min="0" step="any" placeholder="Enter an amount">
+              <small>This is an estimate, not a confirmed project price.</small>
+            </div>
+
+            <div class="booking-field">
+              <label for="deliveryDate">Preferred Delivery Date</label>
+              <input type="date" id="deliveryDate" name="deliveryDate">
+            </div>
+
+            <div class="booking-field full-width">
+              <label for="referenceLink">Reference Link (Optional)</label>
+              <input type="url" id="referenceLink" name="referenceLink" placeholder="Paste a Google Drive, Pinterest or website link">
+              <small>Share a link to examples, inspiration, content or files that will help us understand your project.</small>
+            </div>
+
+            <div class="booking-field full-width">
+              <label for="projectDetails">Tell Us About Your Project <span>*</span></label>
+              <textarea id="projectDetails" name="projectDetails" placeholder="Describe what you want us to create, your ideas, requirements and any important details..." required></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="booking-submit" id="bookingSubmit">
+            Prepare Booking Request
+            <span>→</span>
+          </button>
+
+          <p class="booking-note">
+            Your request is not an automatic order confirmation.
+            We'll review your requirements, confirm the project scope
+            and agree on the final price and payment arrangements before work begins.
+          </p>
+
+        </form>
+
+      </div>
+    </section>
+
+    <section class="booking-faq">
+      <div class="booking-faq-inner">
+
+        <div class="booking-faq-heading">
+          <span>NEED SOME CLARITY?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>
+            Here are a few things you may want to know
+            before starting your project with us.
+          </p>
+        </div>
+
+        <details class="booking-faq-item">
+          <summary>How do I book a project?</summary>
+          <div class="booking-faq-answer">
+            Complete the booking form with your contact information
+            and project details. After preparing your request, use
+            the WhatsApp button to review and send it to us.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>What happens after I submit my request?</summary>
+          <div class="booking-faq-answer">
+            We'll review your requirements and contact you to
+            discuss the project, confirm the scope, agree on
+            pricing and explain the next steps.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>Are the prices on the Services page fixed?</summary>
+          <div class="booking-faq-answer">
+            Individual service prices are starting prices.
+            The final quote may depend on the project's complexity,
+            requirements, deliverables and agreed scope.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>How long will my project take?</summary>
+          <div class="booking-faq-answer">
+            Delivery time depends on the type and complexity
+            of the project. We'll discuss and agree on a
+            realistic delivery timeline before work begins.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>Can I request changes to my design?</summary>
+          <div class="booking-faq-answer">
+            Revision arrangements depend on the selected service
+            or package. We'll explain the applicable revisions
+            and agree on them before your project begins.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>Can I pay in another currency?</summary>
+          <div class="booking-faq-answer">
+            You can submit your estimated budget in NGN, USD or EUR.
+            We'll confirm the available payment method and final
+            payment details with you before work begins.
+          </div>
+        </details>
+
+        <details class="booking-faq-item">
+          <summary>How will I receive my completed project?</summary>
+          <div class="booking-faq-answer">
+            Completed digital work will be delivered electronically
+            using an agreed delivery method, depending on the
+            type of project.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="booking-footer">
+    <div class="booking-footer-inner">
+
+      <div class="booking-footer-main">
+
+        <div class="booking-footer-brand">
+          <a href="index.html" class="booking-footer-logo">
+            <img src="images/prince-kelly-creative-logo-new.png" alt="Prince Kelly Creative">
+          </a>
+
+          <p class="booking-footer-tagline">
+            Designs that make your brand impossible to ignore.
+            Creative solutions built to give your business a
+            stronger and more memorable presence.
+          </p>
+        </div>
+
+        <div class="booking-footer-contact">
+          <h3>Get in Touch</h3>
+
+          <a href="tel:+2349150581205">+234 915 058 1205</a>
+
+          <a href="https://wa.me/2349167339126" target="_blank" rel="noopener noreferrer">
+            Chat with us on WhatsApp
+          </a>
+
+          <a href="mailto:princekellysgraphics@gmail.com">
+            princekellysgraphics@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+      <div class="booking-footer-divider"></div>
+
+      <div class="booking-footer-bottom">
+
+        <p>
+          © <span id="bookingYear"></span> Prince Kelly Creative.
+          All rights reserved.
+        </p>
+
+        <button
+          type="button"
+          class="booking-back-top"
+          id="bookingBackTop"
+          aria-label="Return to the top of the page">
+          <span class="back-top-arrow">↑</span>
+          <span class="back-top-text">Back to Top</span>
+        </button>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const bookingForm = document.getElementById("bookingForm");
+      const statusMessage = document.getElementById("bookingMessage");
+      const submitButton = document.getElementById("bookingSubmit");
+      const yearElement = document.getElementById("bookingYear");
+      const deliveryDate = document.getElementById("deliveryDate");
+      const backTopButton = document.getElementById("bookingBackTop");
+
+      const whatsappNumber = "2349167339126";
+
+      // AUTOMATIC COPYRIGHT YEAR
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+
+      // PREVENT SELECTING A PAST DELIVERY DATE
+      if (deliveryDate) {
+        const today = new Date();
+        const localToday = new Date(
+          today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        deliveryDate.min = localToday;
+      }
+
+      // BACK TO TOP BUTTON
+      if (backTopButton) {
+        backTopButton.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "smooth"
+          });
+        });
+      }
+
+      // BOOKING FORM
+      if (!bookingForm) return;
+
+      bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!bookingForm.reportValidity()) return;
+
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+
+        const country =
+          document.getElementById("clientCountry").value.trim() || "Not provided";
+
+        const service = document.getElementById("serviceType").value;
+
+        const packageType =
+          document.getElementById("packageType").value || "Not specified";
+
+        const currency = document.getElementById("budgetCurrency").value;
+        const budgetInput = document.getElementById("projectBudget").value.trim();
+
+        const budget = budgetInput
+          ? `${currency} ${budgetInput}`
+          : "Not specified";
+
+        const delivery = deliveryDate.value || "Not specified";
+
+        const reference =
+          document.getElementById("referenceLink").value.trim() || "Not provided";
+
+        const details = document.getElementById("projectDetails").value.trim();
+
+        const message = `
+NEW PROJECT BOOKING REQUEST
+PRINCE KELLY CREATIVE
+
+CLIENT INFORMATION
+Name: ${name}
+Email: ${email}
+WhatsApp: ${phone}
+Country: ${country}
+
+PROJECT INFORMATION
+Service: ${service}
+Preferred Package: ${packageType}
+Estimated Budget: ${budget}
+Preferred Delivery Date: ${delivery}
+
+Reference Link:
+${reference}
+
+PROJECT DETAILS
+${details}
+
+This request was submitted through the Prince Kelly Creative website.
+        `.trim();
+
+        const whatsappURL =
+          "https://wa.me/" +
+          whatsappNumber +
+          "?text=" +
+          encodeURIComponent(message);
+
+        statusMessage.replaceChildren();
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Your booking request is ready!";
+
+        const explanation = document.createElement("p");
+        explanation.textContent =
+          "Review your project details in WhatsApp before sending. Your booking will only reach us after you press Send in WhatsApp.";
+
+        const link = document.createElement("a");
+        link.href = whatsappURL;
+        link.className = "booking-whatsapp-link";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Continue to WhatsApp and Send Request →";
+
+        statusMessage.append(heading, explanation, link);
+        statusMessage.classList.add("visible");
+
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Request Prepared <span>✓</span>';
+
+        statusMessage.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>

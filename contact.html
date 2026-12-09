@@ -1,0 +1,1465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Contact Prince Kelly Creative for questions, service information, collaborations and general enquiries. Let's create something great together.">
+  <meta name="theme-color" content="#07172d">
+
+  <title>Contact Us | Prince Kelly Creative</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="script.js" defer></script>
+
+  <style>
+    :root {
+      --pkc-navy: #07172d;
+      --pkc-navy-light: #102b4c;
+      --pkc-gold: #d5aa48;
+      --pkc-gold-light: #f0d99d;
+      --pkc-ivory: #f7f4ed;
+      --pkc-white: #ffffff;
+      --pkc-text: #17283d;
+      --pkc-muted: #718096;
+      --pkc-border: rgba(7, 23, 45, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      color: var(--pkc-text);
+      background: var(--pkc-ivory);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    /* HERO */
+
+    .contact-hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 105px 6% 100px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(213,170,72,0.17), transparent 28%),
+        radial-gradient(circle at 10% 100%, rgba(50,100,150,0.16), transparent 35%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 9px),
+        linear-gradient(120deg, #07172d, #102b4c 75%, #142e49);
+    }
+
+    .contact-hero::before,
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(213,170,72,0.18);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .contact-hero::before {
+      width: 370px;
+      height: 370px;
+      right: -110px;
+      top: -150px;
+    }
+
+    .contact-hero::after {
+      width: 250px;
+      height: 250px;
+      right: -50px;
+      top: -90px;
+      border-color: rgba(213,170,72,0.12);
+    }
+
+    .contact-hero-content {
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pkc-gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .contact-eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: var(--pkc-gold);
+    }
+
+    .contact-hero h1 {
+      max-width: 750px;
+      color: white;
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      line-height: 1.13;
+      margin-bottom: 24px;
+    }
+
+    .contact-hero h1 span,
+    .contact-final-cta h2 span {
+      color: var(--pkc-gold);
+    }
+
+    .contact-hero p {
+      max-width: 600px;
+      color: rgba(255,255,255,0.73);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 34px;
+    }
+
+    .contact-hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 23px;
+      color: var(--pkc-navy);
+      background: var(--pkc-gold);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .contact-hero-link:hover {
+      background: var(--pkc-gold-light);
+      transform: translateY(-3px);
+    }
+
+    .contact-hero-link span {
+      font-size: 18px;
+    }
+
+    /* GENERAL SECTION */
+
+    .contact-container {
+      max-width: 1200px;
+      margin: auto;
+      padding-left: 6%;
+      padding-right: 6%;
+    }
+
+    .contact-section-label {
+      color: #a77b2b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-section-heading {
+      color: var(--pkc-navy);
+      font-size: clamp(27px, 3.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      margin-bottom: 13px;
+    }
+
+    .contact-section-description {
+      color: var(--pkc-muted);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 570px;
+    }
+
+    /* CONTACT OPTIONS */
+
+    .contact-options {
+      padding: 85px 0;
+      background: var(--pkc-ivory);
+    }
+
+    .contact-options-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .contact-options-heading .contact-section-description {
+      margin: auto;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 27px;
+      background: white;
+      border: 1px solid var(--pkc-border);
+      border-radius: 9px;
+      box-shadow: 0 8px 28px rgba(7,23,45,0.045);
+      transition: 0.35s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(213,170,72,0.6);
+      box-shadow: 0 18px 40px rgba(7,23,45,0.09);
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(213,170,72,0.07);
+      right: -35px;
+      bottom: -45px;
+    }
+
+    .contact-icon {
+      width: 57px;
+      height: 57px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f4ed;
+      border: 1px solid rgba(213,170,72,0.25);
+      border-radius: 12px;
+      margin-bottom: 23px;
+    }
+
+    .contact-icon img {
+      width: 31px;
+      height: 31px;
+      object-fit: contain;
+    }
+
+    .contact-card h3 {
+      color: var(--pkc-navy);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--pkc-muted);
+      font-size: 12px;
+      line-height: 1.8;
+      min-height: 44px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #a77b2b;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .contact-card-link span {
+      transition: 0.3s;
+    }
+
+    .contact-card-link:hover span {
+      transform: translateX(5px);
+    }
+
+    /* GENERAL ENQUIRY SECTION */
+
+    .contact-enquiry {
+      padding: 90px 0;
+      background:
+        radial-gradient(circle at 10% 90%, rgba(213,170,72,0.08), transparent 30%),
+        #ffffff;
+      border-top: 1px solid rgba(7,23,45,0.06);
+    }
+
+    .contact-enquiry-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .contact-enquiry-intro {
+      padding-top: 18px;
+    }
+
+    .contact-enquiry-intro .contact-section-heading {
+      max-width: 430px;
+    }
+
+    .contact-enquiry-intro > p {
+      color: var(--pkc-muted);
+      font-size: 13px;
+      line-height: 2;
+      margin-top: 15px;
+    }
+
+    .contact-promise {
+      margin-top: 32px;
+      padding: 22px;
+      background: var(--pkc-ivory);
+      border-left: 3px solid var(--pkc-gold);
+      border-radius: 3px;
+    }
+
+    .contact-promise strong {
+      display: block;
+      color: var(--pkc-navy);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .contact-promise p {
+      color: var(--pkc-muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .contact-detail-list {
+      list-style: none;
+      display: grid;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .contact-detail-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--pkc-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .contact-detail-list li span {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(213,170,72,0.16);
+      color: #9a7028;
+      border-radius: 50%;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* CONTACT FORM */
+
+    .contact-form-card {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      background: #ffffff;
+      border: 1px solid rgba(213,170,72,0.25);
+      border-radius: 12px;
+      box-shadow: 0 22px 55px rgba(7,23,45,0.10);
+    }
+
+    .contact-form-heading {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 35px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(213,170,72,0.17), transparent 35%),
+        linear-gradient(120deg, #07172d, #102b4c);
+      border-bottom: 3px solid #d5aa48;
+    }
+
+    .contact-form-heading::after {
+      content: "✦";
+      position: absolute;
+      right: 28px;
+      top: 15px;
+      color: rgba(240,217,157,0.35);
+      font-size: 55px;
+    }
+
+    .contact-form-heading h3 {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-form-heading p {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,0.68);
+      font-size: 11px;
+    }
+
+    .contact-form-grid {
+      padding: 32px 35px 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .contact-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .contact-field label {
+      color: #102b4c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .contact-field label span {
+      color: #c08d31;
+    }
+
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 15px 16px;
+      color: #17283d;
+      background: #f8f7f3;
+      border: 1px solid #e7e5df;
+      border-radius: 6px;
+      outline: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .contact-field input:hover,
+    .contact-field select:hover,
+    .contact-field textarea:hover {
+      border-color: rgba(213,170,72,0.55);
+    }
+
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus {
+      background: #ffffff;
+      border-color: #d5aa48;
+      box-shadow: 0 0 0 4px rgba(213,170,72,0.12);
+    }
+
+    .contact-field input::placeholder,
+    .contact-field textarea::placeholder {
+      color: #9ba4ae;
+      font-size: 11px;
+    }
+
+    .contact-field select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a77b2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      padding-right: 40px;
+    }
+
+    .contact-field textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .contact-submit {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: calc(100% - 70px);
+      margin: 18px 35px 0;
+      padding: 17px 22px;
+      border: 1px solid #d5aa48;
+      border-radius: 6px;
+      background: linear-gradient(110deg, #07172d, #102b4c);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .contact-submit:hover {
+      background: linear-gradient(110deg, #102b4c, #173b61);
+      box-shadow: 0 10px 24px rgba(7,23,45,0.17);
+      transform: translateY(-3px);
+    }
+
+    .contact-submit span {
+      color: #f0d99d;
+      font-size: 19px;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-submit:hover span {
+      transform: translateX(5px);
+    }
+
+    .contact-form-note {
+      margin: 16px 35px 28px;
+      padding-top: 17px;
+      border-top: 1px solid #eeeae1;
+      text-align: center;
+      color: #85909d;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    /* FINAL CTA */
+
+    .contact-final-cta {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 80px 6%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(213,170,72,0.16), transparent 28%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 9px),
+        linear-gradient(120deg, #07172d, #102b4c);
+    }
+
+    .contact-final-cta h2 {
+      color: white;
+      font-size: clamp(27px, 4vw, 43px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .contact-final-cta p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .contact-final-cta a {
+      display: inline-block;
+      padding: 14px 25px;
+      background: var(--pkc-gold);
+      color: var(--pkc-navy);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .contact-final-cta a:hover {
+      background: var(--pkc-gold-light);
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    .contact-footer {
+      background: #07172d;
+      color: #f7f4ed;
+      padding: 55px 7% 20px;
+      border-top: 1px solid rgba(213,170,72,0.35);
+    }
+
+    .contact-footer-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+      gap: 45px;
+      padding-bottom: 40px;
+    }
+
+    .contact-footer-brand img {
+      display: block;
+      width: 175px;
+      max-width: 100%;
+      height: auto;
+      background: #f7f4ed;
+      padding: 7px 12px;
+      border: 1px solid #d5aa48;
+      border-radius: 8px;
+    }
+
+    .contact-footer-brand p {
+      max-width: 310px;
+      color: #c6ced9;
+      line-height: 1.8;
+      margin-top: 18px;
+      font-size: 11px;
+    }
+
+    .contact-footer-column {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .contact-footer-column h3 {
+      color: #d5aa48;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .contact-footer-column a {
+      color: #c6ced9;
+      text-decoration: none;
+      font-size: 11px;
+      transition: color 0.3s ease;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-footer-column a:hover {
+      color: #d5aa48;
+    }
+
+    .contact-footer-bottom {
+      max-width: 1200px;
+      margin: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .contact-footer-bottom p {
+      color: #aeb8c6;
+      font-size: 11px;
+    }
+
+    .contact-back-top {
+      color: #d5aa48;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .contact-back-top:hover {
+      color: #f0d99d;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 850px) {
+      .contact-enquiry-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-enquiry-intro {
+        max-width: 650px;
+      }
+
+      .contact-cards {
+        gap: 15px;
+      }
+
+      .contact-card {
+        padding: 25px 19px;
+      }
+
+      .contact-footer-inner {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .contact-hero {
+        padding: 78px 6% 75px;
+      }
+
+      .contact-hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .contact-hero p {
+        font-size: 13px;
+      }
+
+      .contact-options {
+        padding-top: 65px;
+        padding-bottom: 65px;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 26px;
+      }
+
+      .contact-card p {
+        min-height: auto;
+      }
+
+      .contact-enquiry {
+        padding: 65px 0;
+      }
+
+      .contact-form-heading {
+        padding: 26px 22px;
+      }
+
+      .contact-form-heading h3 {
+        font-size: 20px;
+      }
+
+      .contact-form-grid {
+        grid-template-columns: 1fr;
+        padding: 25px 22px 8px;
+        gap: 19px;
+      }
+
+      .contact-field.full-width {
+        grid-column: auto;
+      }
+
+      .contact-field input,
+      .contact-field select,
+      .contact-field textarea {
+        padding: 14px;
+      }
+
+      .contact-submit {
+        width: calc(100% - 44px);
+        margin: 18px 22px 0;
+        font-size: 10px;
+      }
+
+      .contact-form-note {
+        margin: 15px 22px 24px;
+      }
+
+      .contact-final-cta {
+        padding: 65px 6%;
+      }
+
+      .contact-footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+      }
+
+      .contact-footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .contact-footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-footer-brand {
+        grid-column: auto;
+      }
+
+      .contact-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* MOBILE NAVIGATION */
+
+    @media (max-width: 768px) {
+      .header .container.navbar {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .menu-toggle {
+        display: block;
+        order: 1;
+        border: none !important;
+        outline: none;
+        box-shadow: none !important;
+        background: transparent !important;
+        color: #f0d99d;
+        font-size: 27px;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .logo {
+        order: 2;
+        margin-left: auto;
+      }
+
+      .logo img {
+        width: 155px;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 20px;
+        background: #07172d;
+        border-top: 1px solid rgba(213,170,72,0.3);
+        z-index: 1000;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 14px 0;
+        color: #ffffff;
+      }
+
+      .nav-menu a:hover,
+      .nav-menu a.active {
+        color: #d5aa48;
+      }
+
+      .nav-menu .nav-button {
+        width: auto;
+        margin-top: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER / NAVIGATION -->
+
+  <header class="header" id="top">
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <img src="images/prince-kelly-creative-logo-new.png" alt="Prince Kelly Creative Logo">
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html">Book a Project</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="#contact-message" class="nav-button">Let's Talk</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="contact-hero">
+      <div class="contact-hero-content">
+
+        <div class="contact-eyebrow">
+          GET IN TOUCH
+        </div>
+
+        <h1>
+          Let's Create<br>
+          Something <span>Great.</span>
+        </h1>
+
+        <p>
+          Have a question about our services, need more information,
+          or interested in working with us? We'd love to hear from you.
+          Reach out and let's start a conversation.
+        </p>
+
+        <a href="#contact-message" class="contact-hero-link">
+          SEND US A MESSAGE
+          <span>→</span>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT OPTIONS -->
+
+    <section class="contact-options">
+      <div class="contact-container">
+
+        <div class="contact-options-heading">
+
+          <div class="contact-section-label">
+            WE'RE EASY TO REACH
+          </div>
+
+          <h2 class="contact-section-heading">
+            Choose How to Connect
+          </h2>
+
+          <p class="contact-section-description">
+            Have a question, need more information or want to discuss
+            a possible collaboration? Reach us through any of these channels.
+          </p>
+
+        </div>
+
+
+        <div class="contact-cards">
+
+          <!-- PHONE -->
+
+          <div class="contact-card">
+
+            <div class="contact-icon">
+              <img src="images/telephone.png" alt="Telephone icon">
+            </div>
+
+            <h3>Call Us</h3>
+
+            <p>
+              Prefer speaking directly? Give us a call
+              to ask questions or discuss your needs.
+            </p>
+
+            <a href="tel:+2349150581205" class="contact-card-link">
+              CALL PRINCE KELLY CREATIVE
+              <span>→</span>
+            </a>
+
+          </div>
+
+
+          <!-- WHATSAPP -->
+
+          <div class="contact-card">
+
+            <div class="contact-icon">
+              <img src="images/whatsapp.png" alt="WhatsApp icon">
+            </div>
+
+            <h3>Chat on WhatsApp</h3>
+
+            <p>
+              Send us a message, ask questions and
+              connect with us directly.
+            </p>
+
+            <a
+              href="https://wa.me/2349167339126"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card-link">
+              CHAT WITH US
+              <span>→</span>
+            </a>
+
+          </div>
+
+
+          <!-- EMAIL -->
+
+          <div class="contact-card">
+
+            <div class="contact-icon">
+              <img src="images/gmail.png" alt="Email icon">
+            </div>
+
+            <h3>Send an Email</h3>
+
+            <p>
+              For detailed questions, feedback and
+              business discussions, send us an email.
+            </p>
+
+            <a
+              href="mailto:princekellysgraphics@gmail.com"
+              class="contact-card-link">
+              EMAIL US
+              <span>→</span>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GENERAL ENQUIRY SECTION -->
+
+    <section class="contact-enquiry" id="contact-message">
+      <div class="contact-container">
+
+        <div class="contact-enquiry-grid">
+
+          <!-- LEFT INTRODUCTION -->
+
+          <div class="contact-enquiry-intro">
+
+            <div class="contact-section-label">
+              WE'D LOVE TO HEAR FROM YOU
+            </div>
+
+            <h2 class="contact-section-heading">
+              Let's Start a Conversation.
+            </h2>
+
+            <p>
+              Whether you have a question about what we do,
+              need clarification about our services or simply
+              want to get in touch, send us a message.
+            </p>
+
+            <p>
+              For detailed project requests, including service
+              selection, packages, budget and delivery preferences,
+              please use our dedicated booking page.
+            </p>
+
+
+            <div class="contact-promise">
+
+              <strong>
+                YOUR MESSAGE MATTERS.
+              </strong>
+
+              <p>
+                We value clear communication and will do our
+                best to respond to your enquiry as soon as possible.
+              </p>
+
+            </div>
+
+
+            <ul class="contact-detail-list">
+
+              <li>
+                <span>✓</span>
+                Friendly and helpful communication
+              </li>
+
+              <li>
+                <span>✓</span>
+                Answers to your questions
+              </li>
+
+              <li>
+                <span>✓</span>
+                A direct way to reach our team
+              </li>
+
+            </ul>
+
+          </div>
+
+
+          <!-- GENERAL CONTACT FORM -->
+
+          <div class="contact-form-card">
+
+            <div class="contact-form-heading">
+
+              <h3>General Enquiry Form</h3>
+
+              <p>
+                Have a question or something you'd like to discuss?
+                Send us a message.
+              </p>
+
+            </div>
+
+
+            <form id="pkcContactForm">
+
+              <div class="contact-form-grid">
+
+                <div class="contact-field">
+
+                  <label for="clientName">
+                    Full Name <span>*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    id="clientName"
+                    name="clientName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+
+                </div>
+
+
+                <div class="contact-field">
+
+                  <label for="clientEmail">
+                    Email Address <span>*</span>
+                  </label>
+
+                  <input
+                    type="email"
+                    id="clientEmail"
+                    name="clientEmail"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                    required>
+
+                </div>
+
+
+                <div class="contact-field">
+
+                  <label for="clientPhone">
+                    Phone / WhatsApp Number
+                  </label>
+
+                  <input
+                    type="tel"
+                    id="clientPhone"
+                    name="clientPhone"
+                    autocomplete="tel"
+                    placeholder="Enter your phone number">
+
+                </div>
+
+
+                <div class="contact-field">
+
+                  <label for="contactSubject">
+                    Subject <span>*</span>
+                  </label>
+
+                  <select
+                    id="contactSubject"
+                    name="contactSubject"
+                    required>
+
+                    <option value="">Select a subject</option>
+
+                    <option value="General Question">
+                      General Question
+                    </option>
+
+                    <option value="Service Information">
+                      Service Information
+                    </option>
+
+                    <option value="Pricing and Packages">
+                      Pricing and Packages
+                    </option>
+
+                    <option value="Collaboration or Partnership">
+                      Collaboration or Partnership
+                    </option>
+
+                    <option value="Existing Project or Order">
+                      Existing Project or Order
+                    </option>
+
+                    <option value="Feedback">
+                      Feedback
+                    </option>
+
+                    <option value="Other">
+                      Other
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <div class="contact-field full-width">
+
+                  <label for="contactMessage">
+                    Your Message <span>*</span>
+                  </label>
+
+                  <textarea
+                    id="contactMessage"
+                    name="contactMessage"
+                    placeholder="Write your question or message here..."
+                    required></textarea>
+
+                </div>
+
+              </div>
+
+
+              <button type="submit" class="contact-submit">
+                SEND MESSAGE
+                <span>→</span>
+              </button>
+
+              <p class="contact-form-note">
+                Your message will be prepared in WhatsApp.
+                You can review it and send it directly to us.
+              </p>
+
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="contact-final-cta">
+
+      <h2>
+        Ready to Make Your Brand <span>Stand Out?</span>
+      </h2>
+
+      <p>
+        If you're ready to start a project, tell us what you have
+        in mind. Share your requirements through our project
+        booking page and let's bring your ideas to life.
+      </p>
+
+      <a href="booking.html">
+        START A PROJECT
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="contact-footer">
+
+    <div class="contact-footer-inner">
+
+      <div class="contact-footer-brand">
+
+        <a href="index.html">
+          <img
+            src="images/prince-kelly-creative-logo-new.png"
+            alt="Prince Kelly Creative">
+        </a>
+
+        <p>
+          Creative solutions that help businesses build a stronger,
+          more memorable brand.
+        </p>
+
+      </div>
+
+
+      <div class="contact-footer-column">
+
+        <h3>Explore</h3>
+
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+
+      <div class="contact-footer-column">
+
+        <h3>Get in Touch</h3>
+
+        <a href="tel:+2349150581205">
+          +234 915 058 1205
+        </a>
+
+        <a
+          href="https://wa.me/2349167339126"
+          target="_blank"
+          rel="noopener noreferrer">
+          WhatsApp Us
+        </a>
+
+        <a href="mailto:princekellysgraphics@gmail.com">
+          princekellysgraphics@gmail.com
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="contact-footer-bottom">
+
+      <p>
+        © <span id="year"></span>
+        Prince Kelly Creative. All rights reserved.
+      </p>
+
+      <a href="#top" class="contact-back-top">
+        Back to Top ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <!-- CONTACT PAGE FORM JAVASCRIPT -->
+
+  <script>
+    const contactForm = document.getElementById("pkcContactForm");
+
+    if (contactForm) {
+
+      contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!this.reportValidity()) {
+          return;
+        }
+
+        const name =
+          document.getElementById("clientName").value.trim();
+
+        const email =
+          document.getElementById("clientEmail").value.trim();
+
+        const phone =
+          document.getElementById("clientPhone").value.trim();
+
+        const subject =
+          document.getElementById("contactSubject").value;
+
+        const messageText =
+          document.getElementById("contactMessage").value.trim();
+
+
+        const message =
+
+`Hello Prince Kelly Creative,
+
+I would like to make a general enquiry.
+
+FULL NAME:
+${name}
+
+EMAIL ADDRESS:
+${email}
+
+PHONE / WHATSAPP:
+${phone || "Not provided"}
+
+SUBJECT:
+${subject}
+
+MESSAGE:
+${messageText}
+
+I look forward to hearing from you.
+
+Thank you.`;
+
+
+        const whatsappNumber = "2349167339126";
+
+        const whatsappURL =
+          "https://wa.me/" +
+          whatsappNumber +
+          "?text=" +
+          encodeURIComponent(message);
+
+        window.open(
+          whatsappURL,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      });
+
+    }
+  </script>
+
+</body>
+</html>
